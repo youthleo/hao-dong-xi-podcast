@@ -4,9 +4,9 @@
     <title>好东西</title>
     <link>https://youthleo.github.io/hao-dong-xi-podcast/</link>
     <language>zh-CN</language>
-    <description>刷到的好东西，转成中文音频，慢慢听。</description>
+    <description>刷到的好东西，转成中文音频，慢慢听；每周小宇宙热门单集前五名，原地址直接播。</description>
     <itunes:author>Chen</itunes:author>
-    <itunes:summary>刷到的好东西，转成中文音频，慢慢听。</itunes:summary>
+    <itunes:summary>刷到的好东西，转成中文音频，慢慢听；每周小宇宙热门单集前五名，原地址直接播。</itunes:summary>
     <itunes:owner>
       <itunes:name>Chen</itunes:name>
       <itunes:email>youthleo2014@gmail.com</itunes:email>
@@ -15,13 +15,69 @@
     <itunes:category text="Education"/>
     <itunes:explicit>false</itunes:explicit>
     <item>
+      <title>【周榜第5名】不开玩笑 Jokes Aside｜272.怎一个“乱”字了得：聊聊“乱”</title>
+      <link>https://www.xiaoyuzhoufm.com/episode/6affdccaa4a79edf137c2108</link>
+      <description>不开玩笑 Jokes Aside · 播客良品铺子周榜第 5 名（11.16-11.22）。原节目：https://www.xiaoyuzhoufm.com/episode/6affdccaa4a79edf137c2108 音频直接来自原节目服务器，未下载、未重新上传、未转码。</description>
+      <content:encoded><![CDATA[不开玩笑 Jokes Aside · 播客良品铺子周榜第 5 名（11.16-11.22）。原节目：https://www.xiaoyuzhoufm.com/episode/6affdccaa4a79edf137c2108 音频直接来自原节目服务器，未下载、未重新上传、未转码。]]></content:encoded>
+      <enclosure url="https://aod.cos.tx.xmcdn.com/storages/c6e2-audiofreehighqps/36/B7/GKwRIUEO1aHIAxM8nAT-QZQM.m4a" type="audio/x-m4a"/>
+      <guid isPermaLink="true">https://www.xiaoyuzhoufm.com/episode/6affdccaa4a79edf137c2108</guid>
+      <pubDate>Sat, 21 Nov 2026 00:00:00 +0800</pubDate>
+      <itunes:duration>1:46:13</itunes:duration>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
+    <item>
+      <title>【周榜第1名】三个火呛手｜Vol.166 鸡毛琐事全放下 咱们都是大玩咖</title>
+      <link>https://www.xiaoyuzhoufm.com/episode/6ae9ffc4c96c8942ec16dcd8</link>
+      <description>三个火呛手 · 播客良品铺子周榜第 1 名（11.16-11.22）。原节目：https://www.xiaoyuzhoufm.com/episode/6ae9ffc4c96c8942ec16dcd8 音频直接来自原节目服务器，未下载、未重新上传、未转码。</description>
+      <content:encoded><![CDATA[三个火呛手 · 播客良品铺子周榜第 1 名（11.16-11.22）。原节目：https://www.xiaoyuzhoufm.com/episode/6ae9ffc4c96c8942ec16dcd8 音频直接来自原节目服务器，未下载、未重新上传、未转码。]]></content:encoded>
+      <enclosure url="https://dts-api.xiaoyuzhoufm.com/track/642ea4a1f54371d8b2d75168/6ae9ffc4c96c8942ec16dcd8/media.xyzcdn.net/642ea4a1f54371d8b2d75168/lj8cejFQY0KuaPm5zbwNeZybPnQJ.m4a" type="audio/x-m4a"/>
+      <guid isPermaLink="true">https://www.xiaoyuzhoufm.com/episode/6ae9ffc4c96c8942ec16dcd8</guid>
+      <pubDate>Thu, 19 Nov 2026 00:00:00 +0800</pubDate>
+      <itunes:duration>2:02:49</itunes:duration>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
+    <item>
       <title>MIT《投资组合管理》中文配音 | 麻省理工公开课 18.S096 第 16 讲</title>
-      <description>MIT OCW 18.S096《数学在金融中的应用》第 16 讲《Portfolio Management》，Dr. Jake Xia，2013-10-31，全程中文配音。内容：现代投资组合理论、收益与风险、相关性与方差、夏普比率、凯利公式、60/40 配置与再平衡、杠杆与流动性风险、风险平价与捐赠基金模型。原版：https://www.youtube.com/watch?v=8TJQhQ2GZ0Y 来源：抖音【周周在路上】剪辑。</description>
-      <content:encoded><![CDATA[MIT OCW 18.S096《数学在金融中的应用》第 16 讲《Portfolio Management》，Dr. Jake Xia，2013-10-31，全程中文配音。内容：现代投资组合理论、收益与风险、相关性与方差、夏普比率、凯利公式、60/40 配置与再平衡、杠杆与流动性风险、风险平价与捐赠基金模型。原版：https://www.youtube.com/watch?v=8TJQhQ2GZ0Y 来源：抖音【周周在路上】剪辑。]]></content:encoded>
+      <link>https://www.youtube.com/watch?v=8TJQhQ2GZ0Y</link>
+      <description>MIT OCW 18.S096《数学在金融中的应用》第 16 讲《Portfolio Management》，Dr. Jake Xia，2013-10-31，全程中文配音。原版：https://www.youtube.com/watch?v=8TJQhQ2GZ0Y 来源：抖音【周周在路上】剪辑。</description>
+      <content:encoded><![CDATA[MIT OCW 18.S096《数学在金融中的应用》第 16 讲《Portfolio Management》，Dr. Jake Xia，2013-10-31，全程中文配音。原版：https://www.youtube.com/watch?v=8TJQhQ2GZ0Y 来源：抖音【周周在路上】剪辑。]]></content:encoded>
       <enclosure url="https://youthleo.github.io/hao-dong-xi-podcast/ep-full-mit-portfolio.mp3" length="23248205" type="audio/mpeg"/>
       <guid isPermaLink="false">hao-dong-xi-ep01-mit-portfolio</guid>
       <pubDate>Tue, 17 Nov 2026 09:49:19 +0800</pubDate>
       <itunes:duration>1:04:34</itunes:duration>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
+    <item>
+      <title>【周榜第4名】思文，败类｜117.女性被激素控制的一生</title>
+      <link>https://www.xiaoyuzhoufm.com/episode/6afaea1bfe62f8f52c4c14b5</link>
+      <description>思文，败类 · 播客良品铺子周榜第 4 名（11.16-11.22）。原节目：https://www.xiaoyuzhoufm.com/episode/6afaea1bfe62f8f52c4c14b5 音频直接来自原节目服务器，未下载、未重新上传、未转码。</description>
+      <content:encoded><![CDATA[思文，败类 · 播客良品铺子周榜第 4 名（11.16-11.22）。原节目：https://www.xiaoyuzhoufm.com/episode/6afaea1bfe62f8f52c4c14b5 音频直接来自原节目服务器，未下载、未重新上传、未转码。]]></content:encoded>
+      <enclosure url="https://dts-api.xiaoyuzhoufm.com/track/64228877179eec53318a7182/6afaea1bfe62f8f52c4c14b5/media.xyzcdn.net/64228877179eec53318a7182/l1jeczBCqn5HgsiUkp0MYMNBqQ3z.m4a" type="audio/x-m4a"/>
+      <guid isPermaLink="true">https://www.xiaoyuzhoufm.com/episode/6afaea1bfe62f8f52c4c14b5</guid>
+      <pubDate>Mon, 16 Nov 2026 21:00:01 +0800</pubDate>
+      <itunes:duration>0:51:34</itunes:duration>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
+    <item>
+      <title>【周榜第2名】凹凸电波｜为您展示我隐秘的嗜好：我已沦陷我已沉迷，我已彻底疯狂！</title>
+      <link>https://www.xiaoyuzhoufm.com/episode/6afaaf7ea4a79edf137a0c2b</link>
+      <description>凹凸电波 · 播客良品铺子周榜第 2 名（11.16-11.22）。原节目：https://www.xiaoyuzhoufm.com/episode/6afaaf7ea4a79edf137a0c2b 音频直接来自原节目服务器，未下载、未重新上传、未转码。</description>
+      <content:encoded><![CDATA[凹凸电波 · 播客良品铺子周榜第 2 名（11.16-11.22）。原节目：https://www.xiaoyuzhoufm.com/episode/6afaaf7ea4a79edf137a0c2b 音频直接来自原节目服务器，未下载、未重新上传、未转码。]]></content:encoded>
+      <enclosure url="https://aod.cos.tx.xmcdn.com/storages/e442-audiofreehighqps/BE/C2/GKwRIRwO0HLXAe5knwT8IpkP.m4a" type="audio/x-m4a"/>
+      <guid isPermaLink="true">https://www.xiaoyuzhoufm.com/episode/6afaaf7ea4a79edf137a0c2b</guid>
+      <pubDate>Mon, 16 Nov 2026 20:00:00 +0800</pubDate>
+      <itunes:duration>1:06:42</itunes:duration>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
+    <item>
+      <title>【周榜第3名】声动早咖啡｜黄仁勋突然告别英伟达，「科技界摇滚明星」离职影响几何？</title>
+      <link>https://www.xiaoyuzhoufm.com/episode/6af9aca7fe62f8f52c4b88f1</link>
+      <description>声动早咖啡 · 播客良品铺子周榜第 3 名（11.16-11.22）。原节目：https://www.xiaoyuzhoufm.com/episode/6af9aca7fe62f8f52c4b88f1 音频直接来自原节目服务器，未下载、未重新上传、未转码。</description>
+      <content:encoded><![CDATA[声动早咖啡 · 播客良品铺子周榜第 3 名（11.16-11.22）。原节目：https://www.xiaoyuzhoufm.com/episode/6af9aca7fe62f8f52c4b88f1 音频直接来自原节目服务器，未下载、未重新上传、未转码。]]></content:encoded>
+      <enclosure url="https://dts-api.xiaoyuzhoufm.com/track/60de7c003dd577b40d5a40f3/6af9aca7fe62f8f52c4b88f1/media.xyzcdn.net/60de7c003dd577b40d5a40f3/lp7pncUj0MxF8GHv497l8AvKdEs2.m4a" type="audio/x-m4a"/>
+      <guid isPermaLink="true">https://www.xiaoyuzhoufm.com/episode/6af9aca7fe62f8f52c4b88f1</guid>
+      <pubDate>Mon, 16 Nov 2026 07:00:00 +0800</pubDate>
+      <itunes:duration>0:17:00</itunes:duration>
       <itunes:episodeType>full</itunes:episodeType>
     </item>
   </channel>
