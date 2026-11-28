@@ -11,7 +11,7 @@
       <itunes:name>Chen</itunes:name>
       <itunes:email>youthleo2014@gmail.com</itunes:email>
     </itunes:owner>
-    <itunes:image href="https://youthleo.github.io/hao-dong-xi-podcast/cover.jpg"/>
+    <itunes:image href="https://cdn.jsdelivr.net/gh/youthleo/hao-dong-xi-podcast@main/cover.jpg"/>
     <itunes:category text="Education"/>
     <itunes:explicit>false</itunes:explicit>
     <item>
@@ -41,7 +41,7 @@
       <link>https://www.youtube.com/watch?v=8TJQhQ2GZ0Y</link>
       <description>MIT OCW 18.S096《数学在金融中的应用》第 16 讲《Portfolio Management》，Dr. Jake Xia，2013-10-31，全程中文配音。原版：https://www.youtube.com/watch?v=8TJQhQ2GZ0Y 来源：抖音【周周在路上】剪辑。</description>
       <content:encoded><![CDATA[MIT OCW 18.S096《数学在金融中的应用》第 16 讲《Portfolio Management》，Dr. Jake Xia，2013-10-31，全程中文配音。原版：https://www.youtube.com/watch?v=8TJQhQ2GZ0Y 来源：抖音【周周在路上】剪辑。]]></content:encoded>
-      <enclosure url="https://youthleo.github.io/hao-dong-xi-podcast/ep-full-mit-portfolio.mp3" length="23248205" type="audio/mpeg"/>
+      <enclosure url="https://cdn.jsdelivr.net/gh/youthleo/hao-dong-xi-podcast@main/ep-full-mit-portfolio-36k.mp3" length="15498893" type="audio/mpeg"/>
       <guid isPermaLink="false">hao-dong-xi-ep01-mit-portfolio</guid>
       <pubDate>Tue, 17 Nov 2026 09:49:19 +0800</pubDate>
       <itunes:duration>1:04:34</itunes:duration>
