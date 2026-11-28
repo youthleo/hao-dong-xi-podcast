@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<opml version="1.0">
+	<head>
+		<title>Pocket Casts Feeds</title>
+	</head>
+	<body>
+		<outline text="feeds">
+			<outline xmlUrl="https://feeds.fireside.fm/shengdongjixi/rss" type="rss" text="声东击西" />
+			<outline xmlUrl="http://rss.lizhi.fm/rss/353471.xml" type="rss" text="十点读书官方播客" />
+			<outline xmlUrl="http://rss.lizhi.fm/rss/1973929.xml" text="DJ王掌柜" type="rss" />
+			<outline text="段子来了" xmlUrl="http://www.ximalaya.com/album/203355.xml" type="rss" />
+			<outline text="科技聚变" xmlUrl="https://techfusionfm.com/podcast.xml" type="rss" />
+			<outline type="rss" text="罗辑思维/得到App" xmlUrl="http://piccdn.igetget.com/podcast/feed/2212294583.xml" />
+			<outline text="Freakonomics Radio" type="rss" xmlUrl="https://feeds.simplecast.com/Y8lFbOT4" />
+			<outline text="疯投圈" type="rss" xmlUrl="https://crazy.capital/feed" />
+			<outline text="BBC英语教学" xmlUrl="https://podcasts.files.bbci.co.uk/p02pc9st.rss" type="rss" />
+			<outline text="博物志" xmlUrl="http://bowuzhi.fm/feed/audio.xml" type="rss" />
+			<outline text="津津乐道" xmlUrl="https://feeds.daopub.com/all.xml" type="rss" />
+			<outline xmlUrl="https://podcasts.files.bbci.co.uk/b006qshd.rss" type="rss" text="More or Less" />
+			<outline text="少数派播客 SSPAI Podcast" xmlUrl="https://sspai.typlog.io/feed/audio.xml" type="rss" />
+			<outline xmlUrl="https://feed.xyzfm.space/klaak6nmc3ux" type="rss" text="得意忘形" />
+			<outline xmlUrl="https://hardimage.pro/feed/audio.xml" text="硬影像" type="rss" />
+			<outline text="Rabbits" xmlUrl="https://rss.libsyn.com/shows/94480/destinations/479849.xml" type="rss" />
+			<outline xmlUrl="https://yitianshijie.net/feed/audio.xml" text="一天世界" type="rss" />
+			<outline xmlUrl="https://geek.wasai.org/feed/podcast/" type="rss" text="极客电台" />
+			<outline text="凹凸电波" type="rss" xmlUrl="http://www.ximalaya.com/album/19206382.xml" />
+			<outline type="rss" text="Windows Insider Podcast" xmlUrl="https://windowsinsider.libsyn.com/rss" />
+			<outline type="rss" text="Stuff You Should Know" xmlUrl="https://www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/a91018a4-ea4f-4130-bf55-ae270180c327/44710ecc-10bb-48d1-93c7-ae270180c33e/podcast.rss" />
+			<outline xmlUrl="https://feeds.npr.org/510298/podcast.xml" type="rss" text="TED Radio Hour" />
+			<outline type="rss" text="太医来了" xmlUrl="https://taiyilaile.com/feed/audio.xml" />
+			<outline xmlUrl="http://www.ximalaya.com/album/8141106.xml" text="来点芝士" type="rss" />
+			<outline type="rss" text="FView Friday" xmlUrl="http://www.ximalaya.com/album/41563226.xml" />
+			<outline xmlUrl="https://feed.cri.cn/rss/dc93f7b6-09f3-460c-b888-5430cda2c5af.xml" text="你知道吗" type="rss" />
+			<outline xmlUrl="http://bixiaguan.com/rss" text="IPN" type="rss" />
+			<outline text="跳岛FM" type="rss" xmlUrl="https://tiaodao.typlog.io/feed.xml" />
+			<outline xmlUrl="http://podcast.weareones.com/feed/audio.xml" type="rss" text="迟早更新" />
+			<outline type="rss" text="友的聊播客" xmlUrl="http://ydlbk.com/?feed=podcast" />
+			<outline xmlUrl="http://www.ximalaya.com/album/46199233.xml" text="知行小酒馆｜关注投资理财，更关注怎样更好地生活" type="rss" />
+			<outline type="rss" text="ESL Podcast - Previous Episodes" xmlUrl="http://www.eslpod.com/past.xml" />
+			<outline type="rss" text="IT 公论" xmlUrl="https://itgonglun.com/feed/audio.xml" />
+			<outline xmlUrl="http://utt.one/feed.xml" text="UTT" type="rss" />
+			<outline xmlUrl="http://feeds.soundcloud.com/users/soundcloud:users:256354592/sounds.rss" type="rss" text="Archiviert" />
+			<outline xmlUrl="https://feeds.fireside.fm/randomduckpodcast/rss" text="随机鸭 RDP" type="rss" />
+			<outline type="rss" xmlUrl="https://feeds.npr.org/510289/podcast.xml" text="Planet Money" />
+			<outline text="Serial" type="rss" xmlUrl="https://feeds.simplecast.com/xl36XBC2" />
+			<outline xmlUrl="https://wzzgg.com/feed/wasai" type="rss" text="新闻酸菜馆" />
+			<outline text="英语新闻精析" type="rss" xmlUrl="http://www.ximalaya.com/album/3723264.xml" />
+			<outline type="rss" text="面基" xmlUrl="https://feed.xyzfm.space/6hpdgggtxpxb" />
+			<outline type="rss" text="无人知晓" xmlUrl="https://feed.xyzfm.space/ypn9dydpbxpc" />
+			<outline xmlUrl="https://bitvoice.banlan.show/feed/audio.xml" type="rss" text="比特新声" />
+			<outline text="Checked" type="rss" xmlUrl="http://checked.fm/feed/podcast" />
+			<outline xmlUrl="https://feed.xyzfm.space/mcklbwxjdvfu" type="rss" text="天真不天真" />
+			<outline text="王志安的播客Wang’s Podcast" type="rss" xmlUrl="https://feed.podbean.com/wangjupodcast/feed.xml" />
+			<outline text="いきいき中国" type="rss" xmlUrl="http://feed.cri.cn/rss/6fc7a40b-ff78-4aa4-a782-2926dfbde38a.xml" />
+			<outline xmlUrl="https://feed.xyzfm.space/uydkftwpn7cu" text="保持通话" type="rss" />
+			<outline text="This American Life" xmlUrl="http://feed.thisamericanlife.org/talpodcast" type="rss" />
+			<outline type="rss" text="未来授業" xmlUrl="https://www.tfm.co.jp/podcasts/future/podcast.xml" />
+			<outline xmlUrl="https://byte.coffee/feed/audio.xml" text="Byte.Coffee" type="rss" />
+			<outline text="滅茶苦茶" xmlUrl="https://miechakucha.com/feed/audio.xml" type="rss" />
+			<outline type="rss" text="The Intelligence from The Economist" xmlUrl="http://feeds.feedburner.com/feedroom/BjnB" />
+			<outline xmlUrl="http://podcast.taobility.com/category/logicthinking/feed/" type="rss" text="罗辑思维" />
+			<outline text="黑水公园" xmlUrl="http://www.ximalaya.com/album/3558668.xml" type="rss" />
+			<outline text="《柔软的宇宙》（原宇宙大爆炸）" type="rss" xmlUrl="http://www.ximalaya.com/album/2670589.xml" />
+			<outline xmlUrl="https://www.wallstreet.edu.hk/tc/video.xml" type="rss" text="Wall Street 英語教室" />
+			<outline type="rss" text="Science Quickly" xmlUrl="https://www.scientificamerican.com/syndication/itunes-science-quickly.xml" />
+			<outline text="反派影评" type="rss" xmlUrl="http://cdn.himalaya.com/bd8417922c8c43e59df55818bf6d10b1.xml?auth_key=4102416000-1234-0-ee8ad80ef04657aa6c8e1e5a3e52968d" />
+			<outline type="rss" text="一席" xmlUrl="http://rss.kaolafm.com/MZ_RSS/rss/1100000046138/album.xml" />
+			<outline xmlUrl="https://feeds.simplecast.com/BqbsxVfO" text="99% Invisible" type="rss" />
+			<outline type="rss" text="李诞" xmlUrl="https://feed.xyzfm.space/l3c8em3l8hfn" />
+			<outline text="三国演义-原文朗读【四大名著】" xmlUrl="http://www.ximalaya.com/album/268522.xml" type="rss" />
+			<outline text="Anyway.FM 设计杂谈" xmlUrl="https://Anyway.FM/rss.xml" type="rss" />
+			<outline type="rss" xmlUrl="http://www.kexuetuokouxiu.com/feed/podcast" text="科学脱口秀" />
+			<outline type="rss" xmlUrl="http://www.ximalaya.com/album/246092.xml" text="随口说美国" />
+			<outline xmlUrl="http://www.ximalaya.com/album/3848934.xml" type="rss" text="一思情商提升沟通逻辑思维课堂" />
+		</outline>
+	</body>
+</opml>
