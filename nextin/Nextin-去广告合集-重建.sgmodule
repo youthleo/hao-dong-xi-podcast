@@ -1,0 +1,197 @@
+#!name=Nextin 去广告合集（重建）
+#!desc=推倒重建版：只用能验证的脚本（jsDelivr），不用 kelee.one；其余靠拦截独立广告请求
+#!author=整理：Muse；脚本来源：yichahucha / 自写 Instagram v2
+#!homepage=https://nextin.wiki/docs/features/https-rewrite/
+#!category=去广告
+#!date=2026-12-02
+#
+# 推倒重来（2026-12-02）：旧版全量合集里的脚本几乎全指 kelee.one，
+#   kelee.one 在我这边测到 403，脚本下不下来、内容也验证不了，重启、重连都救不了，
+#   所以旧版“都不行”很可能就是脚本根本没加载。这一版把 kelee.one 的脚本全撤了。
+# 这一版只留能验证的脚本（全部走 jsDelivr，逐个下载验过、语法验过）：
+#   - 微博：yichahucha wb_ad.js（时间线/评论/搜索）+ wb_launch.js（开屏）
+#   - Instagram：自写 v2（feed_items 字段）
+#   - 其他 App（小红书/知乎/高德/网易云/淘宝/京东/B站/快手）：这次没有可验证的脚本，
+#     只留拦截独立广告请求的 reject-200 规则，开屏和部分独立广告能挡，信息流内嵌推广拦不住，
+#     先不吹能去干净，等找到可验证的脚本再往上加。
+#   - X：主接口已撤出 MITM 以保能打开，时间线广告拦不住（取舍已说明）。
+# 先测这一步能不能走通：导入后看微博开屏广告还在不在。
+#   开屏是 reject-200 + wb_launch.js，不依赖复杂脚本——开屏没了，说明重写本身在工作；
+#   开屏还在，说明重写根本没跑起来（分组没启用 / 模式不是“规则”/ 证书问题），再加脚本也没用，
+#   到时按那个方向查。
+# 导入：删掉旧的全部合集分组，用下面给的链接重新导入本文件，断开重连一次，各 App 强制退出清缓存再开。
+#
+[MITM]
+hostname = %APPEND% ci.xiaohongshu.com, edith.xiaohongshu.com, rec.xiaohongshu.com, so.xiaohongshu.com, www.xiaohongshu.com, *.weibo.cn, *.weibo.com, weibo.com, *.uve.weibo.com, acs.m.goofish.com, g-acs.m.goofish.com, api.pinduoduo.com, weatherkit.apple.com, i.instagram.com, graph.instagram.com, *.amap.com, interface*.music.163.com, *.zhihu.com, grpc.biliapi.net, app.bilibili.com, api.bilibili.com, api.live.bilibili.com, az*-api.ksapisrv.com, az4-api-idc.ksapisrv.com, az*-api-idc.ksapisrv.com, apissl.gifshow.com, apissl.ksapisrv.com, az*-api-js.gifshow.com, az*-live.ksapisrv.com, acs.m.taobao.com, heic.alicdn.com, gw.alicdn.com, guide-acs.m.taobao.com, poplayer.template.alibaba.com, api.m.jd.com, ads-api.twitter.com, ads.twitter.com
+
+[URL Rewrite]
+^https?:\/\/weatherkit\.apple\.com\/api\/v1\/availability\/ https://weatherkit.pages.dev/api/v1/availability/ header
+^https?:\/\/weatherkit\.apple\.com\/api\/v2\/weather\/ https://weatherkit.pages.dev/api/v2/weather/ header
+^https?:\/\/weatherkit\.apple\.com\/api\/v1\/weatherAlerts\?([^#]*&ids=[^&#]*-[0-9]{9}(?:&[^#]*)?)$ https://weatherkit.pages.dev/api/v1/weatherAlerts?$1 header
+^https?:\/\/weatherkit\.apple\.com\/api\/v1\/weatherAlerts\?([^#]*&ids=-?[0-9]+(?:\.[0-9]+)?,-?[0-9]+(?:\.[0-9]+)?(?:&[^#]*)?)$ https://weatherkit.pages.dev/api/v1/weatherAlerts?$1 header
+^https://i\.instagram\.com/api/v1/ads/.* url reject-200
+^https://i\.instagram\.com/api/v1/ads_.* url reject-200
+^https:\/\/ci\.xiaohongshu\.com\/system_config\/watermark url reject-img
+^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/v1\/surprisebox\/(?:get_style|open|submit_action) url reject-200
+^https:\/\/www\.xiaohongshu\.com\/api\/marketing\/box\/trigger\? url reject-200
+^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/(?:v2\/guide\/user_banner|v3\/note\/guide) url reject-200
+^https:\/\/www\.xiaohongshu\.com\/api\/sns\/(?:v1\/ads\/resource|v2\/hey\/\w+\/hey_gallery) url reject-200
+^https:\/\/api\.weibo\.cn\/2\/(?:ug\/checkin\/list|push\/daily|push\/info) url reject-200
+^https:\/\/api\.weibo\.cn\/2\/!\/live\/media_homelist\? url reject-200
+^https:\/\/api\.weibo\.cn\/2\/comments\/bullet_screens\? url reject-200
+^https:\/\/api\.weibo\.cn\/2\/photo\/info\? url reject-200
+^https:\/\/api\.weibo\.cn\/2\/statuses\/(?:container_positive|push_info) url reject-200
+^https:\/\/api\.weibo\.cn\/2\/vote\/get_vote_detail\? url reject-200
+^https:\/\/api\.weibo\.cn\/2\/!\/chaohua\/discovery\/home_bottom\/switch\? url reject-200
+^https:\/\/api\.weibo\.cn\/2\/!\/huati\/(?:discovery_home_bottom_getdotinfo|mobile_discovery_searchchange) url reject-200
+^https:\/\/api\.weibo\.cn\/2\/!\/wbox\/\w+\/(?:home_bottom_modal|interest_category) url reject-200
+^https:\/\/api\.weibo\.cn\/2\/search\/(?:container_discover|finder_nav_polling)\? url reject-200
+^https:\/\/api\.weibo\.cn\/2\/hot\/hours_spotlight\? url reject-200
+^https:\/\/api\.weibo\.cn\/2\/video\/redpacket\? url reject-200
+^https:\/\/api\.weibo\.cn\/2\/!\/(?:search\/finder_nav_polling|sug\/list\/finderchange|was\/finder\/searchbarchange)\? url reject-200
+^https:\/\/api\.weibo\.cn\/2\/video\/tiny_video_info_show\? url reject-200
+^https:\/\/bootrealtime\.uve\.weibo\.com\/v[23]\/ad\/realtime url reject-200
+^https:\/\/sdkapp\.uve\.weibo\.com\/interface\/sdk\/(?:get-lbs-cell-info\.php|sdkconfig\.php) url reject-200
+^https:\/\/card\.weibo\.com\/article\/m\/aj\/(?:reward|uvead) url reject-200
+^https:\/\/weibo\.com\/ttarticle\/x\/m\/aj\/(?:reward|uvead) url reject-200
+^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlecommerce\.splash\.ads\/ url reject-200
+^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.user\.strategy\.list\/ url reject-200
+^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.item\.recommend\.list\/ url reject-200
+^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.local\.near\.by\.corner\.info\/ url reject-200
+^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.item\.buy\.feeds\/ url reject-200
+^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlemtopsearch\.search\.shade\/ url reject-200
+^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.playboy\.recommend\/ url reject-200
+^https:\/\/api\.pinduoduo\.com\/api\/aristotle\/unrated_order_for_unreceived_tab\? url reject-200
+^https:\/\/api\.pinduoduo\.com\/api\/aristotle\/query_order_list_tabs_element\? url reject-200
+^https:\/\/api\.pinduoduo\.com\/api\/aquarius\/hungary\/global\/homepage\? url reject-200
+^https:\/\/api\.pinduoduo\.com\/api\/caterham\/v3\/query\/order_express_group\? url reject-200
+^https:\/\/api\.pinduoduo\.com\/search_hotquery\? url reject-200
+^https:\/\/api\.pinduoduo\.com\/api\/zaire_biz\/chat\/resource\/get_list_data\? url reject-200
+^https:\/\/api\.pinduoduo\.com\/api\/caterham\/v3\/query\/new_chat_group\? url reject-200
+^https:\/\/api\.pinduoduo\.com\/api\/alexa\/goods\/back_up\? url reject-200
+^https:\/\/api\.pinduoduo\.com\/api\/caterham\/v3\/query\/personal\? url reject-200
+^https:\/\/api\.pinduoduo\.com\/api\/brand-olay\/goods_detail\/bybt_guide\? url reject-200
+^https:\/\/api\.pinduoduo\.com\/api\/engels\/reviews\/require\/append\? url reject-200
+^https:\/\/api\.pinduoduo\.com\/api\/caterham\/v3\/query\/my_order_group\? url reject-200
+^https:\/\/api\.pinduoduo\.com\/api\/caterham\/v3\/query\/likes\? url reject-200
+^https:\/\/api\.pinduoduo\.com\/api\/phantom\/gbdbpdv\/extra\? url reject-200
+^https:\/\/api\.pinduoduo\.com\/api\/manufacturer\/cross\/shortcut\/list\? url reject-200
+^https:\/\/api\.pinduoduo\.com\/api\/dunkirk\/liveactivity\/push\/create\/url\/report\? url reject-200
+^https:\/\/api\.pinduoduo\.com\/api\/growth\/nagato\/app\/index\/gather\? url reject-200
+^https:\/\/api\.pinduoduo\.com\/api\/engels\/wait\/receive\/review\? url reject-200
+^https:\/\/api\.pinduoduo\.com\/api\/buffon\/nasus\/recommend\? url reject-200
+^https://ads\.twitter\.com/.* url reject-200
+^https://ads-api\.twitter\.com/.* url reject-200
+^https:\/\/api\.zhihu\.com\/unlimited\/go\/my_card url reject
+^https:\/\/www\.zhihu\.com\/appview\/v3\/zhmore url reject
+^https:\/\/link\.zhihu\.com\/\?target=(?:https?)?(?:%3A|:)?(?:\/\/|%2F%2F)?(.*) url 302 http://$1
+^https:\/\/m5-zb\.amap\.com\/ws\/ride\/home\/page\/get_commuting_card\? url reject-200
+^https:\/\/m5\.amap\.com\/ws\/shield\/search_business\/process\/orderList\? url reject-200
+^https:\/\/m5\.amap\.com\/ws\/shield\/search\/new_hotword\? url reject-200
+^https:\/\/m5\.amap\.com\/ws\/faas\/amap-navigation\/card-service-(?:car-end|route-plan) url reject-200
+^https:\/\/m5\.amap\.com\/ws\/shield\/search_poi\/tips_adv\? url reject-200
+^https:\/\/oss\.amap\.com\/ws\/banner\/lists\/\? url reject-200
+^https:\/\/ai\.amap\.com\/v1\/ai_rec\/ url reject-200
+^https:\/\/m5\.amap\.com\/ws\/aos\/main\/page\/product\/list\? url reject-200
+^https:\/\/m5\.amap\.com\/ws\/faas\/amap-navigation\/(?:main-page-assets|main-page-location|ridewalk-end-fc|usr-profile-fc\/homeV2) url reject-200
+^https:\/\/m5\.amap\.com\/ws\/(?:mapapi\/hint_text\/offline_data|message\/notice\/list|shield\/search\/new_hotword) url reject-200
+^https:\/\/m5\.amap\.com\/ws\/shield\/scene\/recommend\? url reject-200
+^https:\/\/m5\.amap\.com\/ws\/valueadded\/weather\/v2\? url reject-200
+^https:\/\/sns\.amap\.com\/ws\/msgbox\/pull_mp\? url reject-200
+^https:\/\/m5-zb\.amap\.com\/ws\/boss\/(?:order\/car\/(?:feedback\/get_card_questions|feedback\/viptips|king_toolbox_car_bubble|remark\/satisfactionConf|rights_information)|tips\/onscene_visual_optimization) url reject-200
+^https:\/\/m5-zb\.amap\.com\/ws\/boss\/(?:pay\/web\/paySuccess\/info\/request|transportation\/diversion\/resource\/driving) url reject-200
+^https?:\/\/interface\d?\.music\.163\.com\/eapi\/(?:delivery\/(batch-)?deliver|moment\/tab\/info\/|side-bar\/mini-program\/music-service\/account|yunbei\/account\/entrance\/) url reject-200
+^https?:\/\/interface\d?\.music\.163\.com\/eapi\/(?:community\/friends\/fans-group\/artist\/group\/|mine\/applet\/redpoint|music\/songshare\/text\/recommend\/|resniche\/position\/play\/new\/|resniche\/tspopup\/show|resource\/comments?\/musiciansaid\/|user\/sub\/artist) url reject-200
+^https?:\/\/interface\d?\.music\.163\.com\/eapi\/(?:ios\/version|mlivestream\/entrance\/playpage\/|link\/position\/show\/strategy|link\/scene\/show\/resource|v1\/content\/exposure\/comment\/banner\/) url reject-200
+^https?:\/\/interface\d?\.music\.163\.com\/w?eapi\/(?:activity\/bonus\/playpage\/time\/query|resource-exposure\/|search\/(?:chart\/|rcmd\/keyword\/|specialkeyword\/)) url reject-200
+^https:\/\/interface\d\.music\.163\.com\/eapi\/my\/podcast\/tab\/recommend url reject-200
+^https?:\/\/interface\d?\.music\.163\.com\/e?api\/(ocpc\/)?ad\/ url reject-200
+^https?:\/\/interface\d?\.music\.163.com\/w?e?api\/search\/default url reject-200
+^https:\/\/api\.zhihu\.com\/commercial_api\/ url reject-200
+^https:\/\/api\.zhihu\.com\/content-distribution-core\/bubble\/common\/settings url reject-200
+^https:\/\/api\.zhihu\.com\/(?:moments\/lastread|drama\/hot-drama-list) url reject-200
+^https:\/\/api\.zhihu\.com\/root\/window url reject-200
+^https:\/\/api\.zhihu\.com\/(?:bazaar\/float_window|market\/popovers_v2) url reject-200
+^https:\/\/api\.zhihu\.com\/me\/guides url reject-200
+^https:\/\/api\.zhihu\.com\/people\/homepage_entry_v2 url reject-200
+^https:\/\/api\.zhihu\.com\/search\/(hot_search|preset_words) url reject-200
+^https:\/\/www\.zhihu\.com\/api\/v4\/search\/clicked_recommendation\? url reject-200
+^https:\/\/www\.zhihu\.com\/api\/v4\/search\/related_queries\/(?:article|answer)\/\d+ url reject-200
+^https:\/\/api\.zhihu\.com\/comment_v5\/(?:articles|answers)\/\d+\/list-headers url reject-200
+^https:\/\/api\.zhihu\.com\/prague\/related_suggestion_native\/feed\? url reject-200
+^https:\/\/api\.zhihu\.com\/v5\.1\/topics\/answer\/\d+\/relation url reject-200
+^https:\/\/api\.zhihu\.com\/ab\/api\/v1\/products\/zhihu\/platforms\/ios\/config url reject-200
+^https:\/\/api\.zhihu\.com\/ad-style-service\/request url reject-200
+^https:\/\/appcloud2\.zhihu\.com\/v3\/resource\?group_name=mp url reject-200
+^https:\/\/api\.zhihu\.com\/distribute\/rhea\/qa_ad_card\/h5\/recommendation\? url reject-200
+^https:\/\/www\.zhihu\.com\/api\/v4\/hot_recommendation url reject-200
+^https:\/\/www\.zhihu\.com\/api\/v4\/mcn\/v2\/linkcards\? url reject-200
+^https:\/\/www\.zhihu\.com\/api\/v4/(?:answers|questions)\/\d+/related-readings url reject-200
+^https:\/\/www\.zhihu\.com\/commercial_api\/banners_v3\/mobile_banner url reject-200
+^https:\/\/zhuanlan\.zhihu\.com\/api\/articles\/\d+\/recommendation url reject-200
+^https:\/\/api\.bilibili\.com\/pgc\/activity\/deliver\/material\/receive\? url reject-200
+^https:\/\/ap[ip]\.bilibili\.com\/x\/(?:resource\/(?:top\/activity|patch\/tab)|v2\/search\/square|vip\/ads\/materials)\? url reject-200
+^https:\/\/(apissl|az\d-api(-js|-idc)?)\.(gifshow|ksapisrv)\.com\/rest\/n\/nearby\/widget\/info\? url reject-200
+^https:\/\/(apissl|az\d-api(-js|-idc)?)\.(gifshow|ksapisrv)\.com\/rest\/n\/taskCenter\/task\/report\? url reject-200
+^https:\/\/(apissl|az\d-api(-js|-idc)?)\.(gifshow|ksapisrv)\.com\/rest\/n\/ad\/ url reject-200
+^https:\/\/(apissl|az\d-api(-js|-idc)?)\.(gifshow|ksapisrv)\.com\/rest\/n\/live\/feed\/info\/simplelive\/card\? url reject-200
+^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.fliggy\.crm\.screen\.(allresource|predict) url reject-200
+^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.alibaba\.advertisementservice\.getadv url reject-200
+^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.alimama\.etao\.config\.query\/.+?etao_advertise url reject-200
+^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.alimusic\.common\.mobileservice\.startinit url reject-200
+^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.etao\.noah\.query\/.+tao_splash url reject-200
+^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.film\.mtopadvertiseapi\.queryadvertise url reject-200
+^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.o2o\.ad\.gateway\.get url reject-200
+^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.taobao\.idle\.home\.welcome url reject-200
+^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.trip\.activity\.querytmsresources url reject-200
+^https:\/\/(?:gw|heic)\.alicdn\.com\/imgextra\/i\d\/\d*\/?[\w!]+-\d-(?:octopus|tps)-(?:1080|1125)-\d{4}\.(?:jpg|png)_(?:1\d{3}|9\d{2})x(?:\d|1\d{3}|9\d{2})q[59]0 url reject-200
+^https:\/\/guide-acs\.m\.taobao\.com\/gw\/mtop\.taobao\.(volvo\.secondfloor\.getconfig|wireless\.home\.newface\.awesome\.get) url reject-200
+^https:\/\/api\.m\.jd\.com\/client\.action\?functionId=(searchBoxWord|stationPullService|uniformRecommend[06]) url reject-200
+
+# --- 微博开屏广告：除脚本外再直接拦截取广告的三个接口（脚本拉不到时兜底）---
+^https:\/\/bootpreload\.uve\.weibo\.com\/v[12]\/ad\/preload url reject-200
+^https:\/\/sdkapp\.uve\.weibo\.com\/interface\/sdk\/sdkad\.php url reject-200
+^https:\/\/wbapp\.uve\.weibo\.com\/(?:preload\/get_ad|wbapplua\/wbpullad\.lua) url reject-200
+
+[Script]
+移除首页推广 = type=http-response, pattern=^https:\/\/api\.weibo\.cn\/2\/(?:checkin\/show|client\/publisher_list|push\/active), script-path=https://cdn.jsdelivr.net/gh/yichahucha/surge@master/wb_ad.js, requires-body=true
+移除首页顶部标签 = type=http-response, pattern=^https:\/\/api\.weibo\.cn\/2\/groups\/allgroups\/v2\?, script-path=https://cdn.jsdelivr.net/gh/yichahucha/surge@master/wb_ad.js, requires-body=true
+移除信息流广告（3） = type=http-response, pattern=^https:\/\/api\.weibo\.cn\/2\/(?:cardlist|page), script-path=https://cdn.jsdelivr.net/gh/yichahucha/surge@master/wb_ad.js, requires-body=true
+移除评论区广告 = type=http-response, pattern=^https:\/\/api\.weibo\.cn\/2\/comments\/build_comments\?, script-path=https://cdn.jsdelivr.net/gh/yichahucha/surge@master/wb_ad.js, requires-body=true
+移除个人微博详情页广告 = type=http-response, pattern=^https:\/\/api\.weibo\.cn\/2\/(?:container\/asyn|flowlist|flowpage), script-path=https://cdn.jsdelivr.net/gh/yichahucha/surge@master/wb_ad.js, requires-body=true
+移除关注、取消关注弹窗 = type=http-response, pattern=^https:\/\/api\.weibo\.cn\/2\/friendships\/(?:create|destroy), script-path=https://cdn.jsdelivr.net/gh/yichahucha/surge@master/wb_ad.js, requires-body=true
+移除个人主页广告 = type=http-response, pattern=^https:\/\/api\.weibo\.cn\/2\/profile\/(?:container_timeline|dealatt|me|statuses\/tab|userinfo), script-path=https://cdn.jsdelivr.net/gh/yichahucha/surge@master/wb_ad.js, requires-body=true
+移除超话搜索页广告 = type=http-response, pattern=^https:\/\/api\.weibo\.cn\/2\/shproxy\/chaohua\/discovery\/searchactive\?, script-path=https://cdn.jsdelivr.net/gh/yichahucha/surge@master/wb_ad.js, requires-body=true
+移除信息流广告（4） = type=http-response, pattern=^https:\/\/api\.weibo\.cn\/2\/statuses\/(?:container_detail(_comment)?|container_timeline(?:_hot|_topic|_topicpage|_unread)?|repost_timeline|unread_hot_timeline), script-path=https://cdn.jsdelivr.net/gh/yichahucha/surge@master/wb_ad.js, requires-body=true
+移除微博详情页广告 = type=http-response, pattern=^https:\/\/api\.weibo\.cn\/2\/statuses\/(?:extend|show)\?, script-path=https://cdn.jsdelivr.net/gh/yichahucha/surge@master/wb_ad.js, requires-body=true
+移除视频流广告 = type=http-response, pattern=^https:\/\/api\.weibo\.cn\/2\/video\/(?:full_screen_stream|tiny_stream_mid_detail|tiny_stream_video_list)\?, script-path=https://cdn.jsdelivr.net/gh/yichahucha/surge@master/wb_ad.js, requires-body=true
+移除超话顶部标签 = type=http-response, pattern=^https:\/\/api\.weibo\.cn\/2\/!\/huati\/discovery_home_bottom_channels\?, script-path=https://cdn.jsdelivr.net/gh/yichahucha/surge@master/wb_ad.js, requires-body=true
+移除消息页列表广告 = type=http-response, pattern=^https:\/\/api\.weibo\.cn\/2\/direct_messages\/user_list\?, script-path=https://cdn.jsdelivr.net/gh/yichahucha/surge@master/wb_ad.js, requires-body=true
+移除消息页提醒 = type=http-response, pattern=^https:\/\/api\.weibo\.cn\/2\/messageflow\/notice\?, script-path=https://cdn.jsdelivr.net/gh/yichahucha/surge@master/wb_ad.js, requires-body=true
+移除热门微博信息流广告 = type=http-response, pattern=^https:\/\/api\.weibo\.cn\/2\/search\/(?:container_timeline|finder)\?, script-path=https://cdn.jsdelivr.net/gh/yichahucha/surge@master/wb_ad.js, requires-body=true
+移除发现页搜索结果广告 = type=http-response, pattern=^https:\/\/api\.weibo\.cn\/2\/searchall\?, script-path=https://cdn.jsdelivr.net/gh/yichahucha/surge@master/wb_ad.js, requires-body=true
+移除开屏广告 preload = type=http-response, pattern=^https:\/\/bootpreload\.uve\.weibo\.com\/v[12]\/ad\/preload, script-path=https://cdn.jsdelivr.net/gh/yichahucha/surge@master/wb_ad.js, requires-body=true
+移除开屏广告 sdkad = type=http-response, pattern=^https:\/\/sdkapp\.uve\.weibo\.com\/interface\/sdk\/sdkad\.php, script-path=https://cdn.jsdelivr.net/gh/yichahucha/surge@master/wb_ad.js, requires-body=true
+移除开屏广告 wbapplua = type=http-response, pattern=^https:\/\/wbapp\.uve\.weibo\.com\/(?:preload\/get_ad|wbapplua\/wbpullad\.lua), script-path=https://cdn.jsdelivr.net/gh/yichahucha/surge@master/wb_ad.js, requires-body=true
+移除推荐流广告（备用） = type=http-response, pattern=^https:\/\/api\.weibo\.cn\/2\/statuses\/container_timeline(?:_hot|_topic|_topicpage|_unread)?, script-path=https://cdn.jsdelivr.net/gh/yichahucha/surge@master/wb_ad.js, requires-body=true
+移除推荐流广告（备用）（2） = type=http-response, pattern=^https:\/\/api\.weibo\.cn\/2\/search\/container_timeline, script-path=https://cdn.jsdelivr.net/gh/yichahucha/surge@master/wb_ad.js, requires-body=true
+移除首页时间线广告（备用扩展） = type=http-response, pattern=^https:\/\/api\.weibo\.cn\/2\/(groups\/timeline|statuses\/(friends\/timeline|friends_timeline|unread|video_timeline|video_mixtimeline)|stories\/(video_stream|home_list)|profile\/statuses|fangle\/timeline|service\/picfeed|photo\/recommend_list), script-path=https://cdn.jsdelivr.net/gh/yichahucha/surge@master/wb_ad.js, requires-body=true
+移除推荐页广告 = type=http-response, pattern=^https:\/\/api\.weibo\.cn\/2\/topstory\/recommend, script-path=https://cdn.jsdelivr.net/gh/yichahucha/surge@master/wb_ad.js, requires-body=true
+
+移除时间流赞助帖（实验 v2） = type=http-response, pattern=^https:\/\/i\.instagram\.com\/api\/v1\/feed\/timeline\/, script-path=https://cdn.jsdelivr.net/gh/youthleo/hao-dong-xi-podcast@48927107d9471fa8dc585793fe8b022bdd051123/nextin/instagram_remove_ads.js, requires-body=true
+
+# --- 上游单模块地址（某组失效时逐个更新，就用这些）---
+# 小红书：https://raw.githubusercontent.com/QingRex/LoonKissSurge/refs/heads/main/Surge/%E5%B0%8F%E7%BA%A2%E4%B9%A6%E5%8E%BB%E5%B9%BF%E5%91%8A.sgmodule
+# 微博：https://raw.githubusercontent.com/QingRex/LoonKissSurge/refs/heads/main/Surge/%E5%BE%AE%E5%8D%9A%E5%8E%BB%E5%B9%BF%E5%91%8A.sgmodule
+# 闲鱼：https://raw.githubusercontent.com/QingRex/LoonKissSurge/refs/heads/main/Surge/%E9%97%B2%E9%B1%BC%E5%8E%BB%E5%B9%BF%E5%91%8A.sgmodule
+# 拼多多：https://raw.githubusercontent.com/QingRex/LoonKissSurge/refs/heads/main/Surge/%E6%8B%BC%E5%A4%9A%E5%A4%9A%E5%8E%BB%E5%B9%BF%E5%91%8A.sgmodule
+# 高德：https://raw.githubusercontent.com/QingRex/LoonKissSurge/refs/heads/main/Surge/%E9%AB%98%E5%BE%B7%E5%9C%B0%E5%9B%BE%E5%8E%BB%E5%B9%BF%E5%91%8A.sgmodule
+# 网易云：https://raw.githubusercontent.com/QingRex/LoonKissSurge/refs/heads/main/Surge/%E7%BD%91%E6%98%93%E4%BA%91%E9%9F%B3%E4%B9%90%E5%8E%BB%E5%B9%BF%E5%91%8A.sgmodule
+# 知乎：https://raw.githubusercontent.com/QingRex/LoonKissSurge/refs/heads/main/Surge/%E7%9F%A5%E4%B9%8E%E5%8E%BB%E5%B9%BF%E5%91%8A.sgmodule
+# 哔哩哔哩：https://raw.githubusercontent.com/QingRex/LoonKissSurge/refs/heads/main/Surge/%E5%93%94%E5%93%A9%E5%93%94%E5%93%A9%E5%8E%BB%E5%B9%BF%E5%91%8A.sgmodule
+# 快手：https://raw.githubusercontent.com/QingRex/LoonKissSurge/refs/heads/main/Surge/%E5%BF%AB%E6%89%8B%E5%8E%BB%E5%B9%BF%E5%91%8A.sgmodule
+# 淘宝：https://raw.githubusercontent.com/QingRex/LoonKissSurge/refs/heads/main/Surge/%E6%B7%98%E5%AE%9D%E5%8E%BB%E5%B9%BF%E5%91%8A.sgmodule
+# 京东：https://raw.githubusercontent.com/QingRex/LoonKissSurge/refs/heads/main/Surge/%E4%BA%AC%E4%B8%9C%E5%8E%BB%E5%B9%BF%E5%91%8A.sgmodule
+# WeatherKit：https://github.com/NSRingo/WeatherKit/raw/main/modules/iRingo.WeatherKit.Rewrite.srmodule
+移除微博开屏广告（wb_launch） = type=http-response, pattern=^https:\/\/sdkapp\.uve\.weibo\.com\/interface\/sdk\/sdkad\.php, script-path=https://cdn.jsdelivr.net/gh/yichahucha/surge@master/wb_launch.js, requires-body=true
+移除微博开屏广告（wb_launch）（2） = type=http-response, pattern=^https:\/\/wbapp\.uve\.weibo\.com\/wbapplua\/wbpullad\.lua, script-path=https://cdn.jsdelivr.net/gh/yichahucha/surge@master/wb_launch.js, requires-body=true
