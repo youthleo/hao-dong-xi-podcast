@@ -26,10 +26,12 @@
 # - 2026-12-01 晚补：微博开屏广告除脚本外再加三条 reject-200 兜底（bootpreload/sdkad/wbapplua 取广告接口）；
 #   开屏广告常提前预下载缓存在本地，规则生效后也可能还要残留一次，等缓存过期才消失。
 # - 2026-12-01 晚补：Instagram 加一条实验脚本，过滤时间流里带广告标记的条目（未验证字段，先试，刷不出内容就停掉这组）；
+# - 2026-12-01 晚全面核查：逐条核对上游模块（微博段与 LoonKissSurge 2026-02-22 版逐行一致）；
+#   全文件换行拼接的长规则已并成单行；MITM 补 *.uve.weibo.com（微博开屏三个域名）与 gw.alicdn.com（淘宝图片广告域名）。
 # - 已知弱项：快手 MITM 里 az*-api 这类中间带 * 的域名，Clash Meta 未必能匹配上，效果可能打折。
 
 [MITM]
-hostname = %APPEND% ci.xiaohongshu.com, edith.xiaohongshu.com, rec.xiaohongshu.com, so.xiaohongshu.com, www.xiaohongshu.com, *.weibo.cn, *.weibo.com, weibo.com, acs.m.goofish.com, g-acs.m.goofish.com, api.pinduoduo.com, weatherkit.apple.com, i.instagram.com, graph.instagram.com, *.amap.com, interface*.music.163.com, *.zhihu.com, grpc.biliapi.net, app.bilibili.com, api.bilibili.com, api.live.bilibili.com, az*-api.ksapisrv.com, az4-api-idc.ksapisrv.com, az*-api-idc.ksapisrv.com, apissl.gifshow.com, apissl.ksapisrv.com, az*-api-js.gifshow.com, az*-live.ksapisrv.com, acs.m.taobao.com, heic.alicdn.com, guide-acs.m.taobao.com, poplayer.template.alibaba.com, api.m.jd.com, api.twitter.com, api.x.com, ads-api.twitter.com, ads.twitter.com
+hostname = %APPEND% ci.xiaohongshu.com, edith.xiaohongshu.com, rec.xiaohongshu.com, so.xiaohongshu.com, www.xiaohongshu.com, *.weibo.cn, *.weibo.com, weibo.com, *.uve.weibo.com, acs.m.goofish.com, g-acs.m.goofish.com, api.pinduoduo.com, weatherkit.apple.com, i.instagram.com, graph.instagram.com, *.amap.com, interface*.music.163.com, *.zhihu.com, grpc.biliapi.net, app.bilibili.com, api.bilibili.com, api.live.bilibili.com, az*-api.ksapisrv.com, az4-api-idc.ksapisrv.com, az*-api-idc.ksapisrv.com, apissl.gifshow.com, apissl.ksapisrv.com, az*-api-js.gifshow.com, az*-live.ksapisrv.com, acs.m.taobao.com, heic.alicdn.com, gw.alicdn.com, guide-acs.m.taobao.com, poplayer.template.alibaba.com, api.m.jd.com, api.twitter.com, api.x.com, ads-api.twitter.com, ads.twitter.com
 
 [URL Rewrite]
 ^https?:\/\/weatherkit\.apple\.com\/api\/v1\/availability\/ https://weatherkit.pages.dev/api/v1/availability/ header
