@@ -1,0 +1,37 @@
+# Nextin 分流规则 · 国内去广告 App 直连（2026-12-02）
+# 范围：只含去广告合集里的 11 个国内 App，让它们的流量走国内直连，不走梯子。
+#      小红书 / 微博 / 闲鱼 / 拼多多 / 高德 / 网易云 / 知乎 / B站 / 快手 / 淘宝 / 京东
+#      不含 Instagram、X 等国外 App，也不含 GEOIP,CN 兜底——其他 App 的分流保持原样不动。
+# 导入：Nextin → 设置 → 自定义规则 → 批量编辑，全选复制本文件粘贴保存。
+# 注意：Nextin 自定义规则没有链接导入入口，所以“集中导入”就是一次粘贴全量；
+#      自定义规则插在 Clash 规则最顶部，比订阅自带规则优先，换订阅、更新订阅都不会丢。
+# 维护：合集里加新 App 时，在这里加一行 DOMAIN-SUFFIX,域名,DIRECT，改完重新粘贴一次。
+# 说明：# 开头的行是说明，粘贴时 Nextin 会跳过；如果提示格式错误，删掉 # 行再粘。
+# 旧版作废：刚才那份 102 条全量表（国内直连 + 国外代理 + GEOIP 兜底）不用导入，用这份。
+#
+DOMAIN-SUFFIX,xiaohongshu.com,DIRECT
+DOMAIN-SUFFIX,xiaohongshu.cn,DIRECT
+DOMAIN-SUFFIX,weibo.com,DIRECT
+DOMAIN-SUFFIX,weibo.cn,DIRECT
+DOMAIN-SUFFIX,goofish.com,DIRECT
+DOMAIN-SUFFIX,pinduoduo.com,DIRECT
+DOMAIN-SUFFIX,amap.com,DIRECT
+DOMAIN-SUFFIX,gaode.com,DIRECT
+DOMAIN-SUFFIX,163.com,DIRECT
+DOMAIN-SUFFIX,126.net,DIRECT
+DOMAIN-SUFFIX,127.net,DIRECT
+DOMAIN-SUFFIX,netease.com,DIRECT
+DOMAIN-SUFFIX,zhihu.com,DIRECT
+DOMAIN-SUFFIX,bilibili.com,DIRECT
+DOMAIN-SUFFIX,biliapi.net,DIRECT
+DOMAIN-SUFFIX,acgvideo.com,DIRECT
+DOMAIN-SUFFIX,hdslb.com,DIRECT
+DOMAIN-SUFFIX,kuaishou.com,DIRECT
+DOMAIN-SUFFIX,ksapisrv.com,DIRECT
+DOMAIN-SUFFIX,gifshow.com,DIRECT
+DOMAIN-SUFFIX,taobao.com,DIRECT
+DOMAIN-SUFFIX,tmall.com,DIRECT
+DOMAIN-SUFFIX,alicdn.com,DIRECT
+DOMAIN-SUFFIX,alibaba.com,DIRECT
+DOMAIN-SUFFIX,jd.com,DIRECT
+DOMAIN-SUFFIX,jdcdn.com,DIRECT
