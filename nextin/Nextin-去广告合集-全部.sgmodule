@@ -23,6 +23,9 @@
 # - 脚本重名加序号区分（如两处同叫“移除推荐流广告（备用）”）；
 # - 微博补一条：推荐页 topstory/recommend 指向同一去广告脚本（原合集漏了这条，推荐页广告可能走这个接口）；
 # - 微博推荐流备用脚本（GitHub 公开脚本 yichahucha/surge wb_ad.js，走 jsDelivr 镜像）已保留；
+# - 2026-12-01 晚补：微博开屏广告除脚本外再加三条 reject-200 兜底（bootpreload/sdkad/wbapplua 取广告接口）；
+#   开屏广告常提前预下载缓存在本地，规则生效后也可能还要残留一次，等缓存过期才消失。
+# - 2026-12-01 晚补：Instagram 加一条实验脚本，过滤时间流里带广告标记的条目（未验证字段，先试，刷不出内容就停掉这组）；
 # - 已知弱项：快手 MITM 里 az*-api 这类中间带 * 的域名，Clash Meta 未必能匹配上，效果可能打折。
 
 [MITM]
@@ -154,6 +157,11 @@ hostname = %APPEND% ci.xiaohongshu.com, edith.xiaohongshu.com, rec.xiaohongshu.c
 ^https:\/\/guide-acs\.m\.taobao\.com\/gw\/mtop\.taobao\.(volvo\.secondfloor\.getconfig|wireless\.home\.newface\.awesome\.get) url reject-200
 ^https:\/\/api\.m\.jd\.com\/client\.action\?functionId=(searchBoxWord|stationPullService|uniformRecommend[06]) url reject-200
 
+# --- 微博开屏广告：除脚本外再直接拦截取广告的三个接口（脚本拉不到时兜底）---
+^https:\/\/bootpreload\.uve\.weibo\.com\/v[12]\/ad\/preload url reject-200
+^https:\/\/sdkapp\.uve\.weibo\.com\/interface\/sdk\/sdkad\.php url reject-200
+^https:\/\/wbapp\.uve\.weibo\.com\/(?:preload\/get_ad|wbapplua\/wbpullad\.lua) url reject-200
+
 [Script]
 移除图片和实况照片水印 = type=http-response, pattern=^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/v1\/note\/(?:imagefeed|live_photo\/save), script-path=https://kelee.one/Resource/JavaScript/RedPaper/RedPaper_remove_ads.js, requires-body=true
 移除界面整体配置 = type=http-response, pattern=^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/v1\/system\/service\/ui\/config\?, script-path=https://kelee.one/Resource/JavaScript/RedPaper/RedPaper_remove_ads.js, requires-body=true
@@ -223,6 +231,8 @@ Proto处理 = type=http-response, pattern=^https:\/\/(?:grpc\.biliapi\.net|app\.
 移除淘宝开屏广告（2） = type=http-response, pattern=^https:\/\/poplayer\.template\.alibaba\.com\/\w+\.json, script-path=https://kelee.one/Resource/JavaScript/Taobao/Taobao_remove_ads.js, requires-body=true
 移除京东广告 = type=http-response, pattern=^https:\/\/api\.m\.jd\.com\/client\.action\?functionId=(deliverLayer|getTabHomeInfo|myOrderInfo|orderTrackBusiness|personinfoBusiness|start|welcomeHome), script-path=https://kelee.one/Resource/JavaScript/JD/JD_remove_ads.js, requires-body=true
 移除推荐页广告 = type=http-response, pattern=^https:\/\/api\.weibo\.cn\/2\/topstory\/recommend, script-path=https://kelee.one/Resource/JavaScript/Weibo/Weibo_remove_ads.js, requires-body=true
+
+移除时间流赞助帖（实验） = type=http-response, pattern=^https:\/\/i\.instagram\.com\/api\/v1\/feed\/timeline\/, script-path=https://cdn.jsdelivr.net/gh/youthleo/hao-dong-xi-podcast@8c3e855a4743d708fe16a4e00772a2ca47379e97/nextin/instagram_remove_ads.js, requires-body=true
 
 # --- 上游单模块地址（某组失效时逐个更新，就用这些）---
 # 小红书：https://raw.githubusercontent.com/QingRex/LoonKissSurge/refs/heads/main/Surge/%E5%B0%8F%E7%BA%A2%E4%B9%A6%E5%8E%BB%E5%B9%BF%E5%91%8A.sgmodule
