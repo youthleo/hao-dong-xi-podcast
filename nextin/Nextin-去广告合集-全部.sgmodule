@@ -15,6 +15,11 @@
 # 因此拼多多、闲鱼、快手、京东、淘宝（开屏除外）这类主要靠 jq 的组，在 Nextin 里只能挡掉部分广告接口，效果比 Loon 里弱，
 # 信息流里的内嵌推广主要靠小红书/微博/知乎/高德/网易云的 Script 脚本处理。
 # Instagram / X：没找到已验证的公开去广告脚本模块，只拦截独立广告请求，时间线内嵌赞助帖去不干净。
+# X（2026-12-02）：api.twitter.com / api.x.com 已从 MITM 撤掉——这两个是 X 主接口，
+#   解密它们会让 X 打不开（证书校验过不去），只留 ads.twitter.com / ads-api.twitter.com 两个纯广告域名；
+#   代价是 api.twitter.com/1.1/ads/ 与 api.x.com/1.1/ads/ 两条拦截也一并撤掉，X 时间线广告基本拦不住，先保能打开。
+# Instagram（2026-12-02 v2）：v1 脚本只查 obj.items，但 feed/timeline 返回的是 feed_items，
+#   所以 v1 一条都没拦住；v2 改查 feed_items，兼顾 items / ranked_items，并加了整条 JSON 兜底判断。
 # WeatherKit：原模块用了 {{{endpoint}}} 占位，已按默认填成 weatherkit.pages.dev；iOS 18+ 才有效。
 #
 # 合并检查（2026-12-01）：
@@ -31,7 +36,7 @@
 # - 已知弱项：快手 MITM 里 az*-api 这类中间带 * 的域名，Clash Meta 未必能匹配上，效果可能打折。
 
 [MITM]
-hostname = %APPEND% ci.xiaohongshu.com, edith.xiaohongshu.com, rec.xiaohongshu.com, so.xiaohongshu.com, www.xiaohongshu.com, *.weibo.cn, *.weibo.com, weibo.com, *.uve.weibo.com, acs.m.goofish.com, g-acs.m.goofish.com, api.pinduoduo.com, weatherkit.apple.com, i.instagram.com, graph.instagram.com, *.amap.com, interface*.music.163.com, *.zhihu.com, grpc.biliapi.net, app.bilibili.com, api.bilibili.com, api.live.bilibili.com, az*-api.ksapisrv.com, az4-api-idc.ksapisrv.com, az*-api-idc.ksapisrv.com, apissl.gifshow.com, apissl.ksapisrv.com, az*-api-js.gifshow.com, az*-live.ksapisrv.com, acs.m.taobao.com, heic.alicdn.com, gw.alicdn.com, guide-acs.m.taobao.com, poplayer.template.alibaba.com, api.m.jd.com, api.twitter.com, api.x.com, ads-api.twitter.com, ads.twitter.com
+hostname = %APPEND% ci.xiaohongshu.com, edith.xiaohongshu.com, rec.xiaohongshu.com, so.xiaohongshu.com, www.xiaohongshu.com, *.weibo.cn, *.weibo.com, weibo.com, *.uve.weibo.com, acs.m.goofish.com, g-acs.m.goofish.com, api.pinduoduo.com, weatherkit.apple.com, i.instagram.com, graph.instagram.com, *.amap.com, interface*.music.163.com, *.zhihu.com, grpc.biliapi.net, app.bilibili.com, api.bilibili.com, api.live.bilibili.com, az*-api.ksapisrv.com, az4-api-idc.ksapisrv.com, az*-api-idc.ksapisrv.com, apissl.gifshow.com, apissl.ksapisrv.com, az*-api-js.gifshow.com, az*-live.ksapisrv.com, acs.m.taobao.com, heic.alicdn.com, gw.alicdn.com, guide-acs.m.taobao.com, poplayer.template.alibaba.com, api.m.jd.com, ads-api.twitter.com, ads.twitter.com
 
 [URL Rewrite]
 ^https?:\/\/weatherkit\.apple\.com\/api\/v1\/availability\/ https://weatherkit.pages.dev/api/v1/availability/ header
@@ -91,8 +96,6 @@ hostname = %APPEND% ci.xiaohongshu.com, edith.xiaohongshu.com, rec.xiaohongshu.c
 ^https:\/\/api\.pinduoduo\.com\/api\/buffon\/nasus\/recommend\? url reject-200
 ^https://ads\.twitter\.com/.* url reject-200
 ^https://ads-api\.twitter\.com/.* url reject-200
-^https://api\.twitter\.com/1\.1/ads/.* url reject-200
-^https://api\.x\.com/1\.1/ads/.* url reject-200
 ^https:\/\/api\.zhihu\.com\/unlimited\/go\/my_card url reject
 ^https:\/\/www\.zhihu\.com\/appview\/v3\/zhmore url reject
 ^https:\/\/link\.zhihu\.com\/\?target=(?:https?)?(?:%3A|:)?(?:\/\/|%2F%2F)?(.*) url 302 http://$1
@@ -234,7 +237,7 @@ Proto处理 = type=http-response, pattern=^https:\/\/(?:grpc\.biliapi\.net|app\.
 移除京东广告 = type=http-response, pattern=^https:\/\/api\.m\.jd\.com\/client\.action\?functionId=(deliverLayer|getTabHomeInfo|myOrderInfo|orderTrackBusiness|personinfoBusiness|start|welcomeHome), script-path=https://kelee.one/Resource/JavaScript/JD/JD_remove_ads.js, requires-body=true
 移除推荐页广告 = type=http-response, pattern=^https:\/\/api\.weibo\.cn\/2\/topstory\/recommend, script-path=https://kelee.one/Resource/JavaScript/Weibo/Weibo_remove_ads.js, requires-body=true
 
-移除时间流赞助帖（实验） = type=http-response, pattern=^https:\/\/i\.instagram\.com\/api\/v1\/feed\/timeline\/, script-path=https://cdn.jsdelivr.net/gh/youthleo/hao-dong-xi-podcast@8c3e855a4743d708fe16a4e00772a2ca47379e97/nextin/instagram_remove_ads.js, requires-body=true
+移除时间流赞助帖（实验 v2） = type=http-response, pattern=^https:\/\/i\.instagram\.com\/api\/v1\/feed\/timeline\/, script-path=https://cdn.jsdelivr.net/gh/youthleo/hao-dong-xi-podcast@48927107d9471fa8dc585793fe8b022bdd051123/nextin/instagram_remove_ads.js, requires-body=true
 
 # --- 上游单模块地址（某组失效时逐个更新，就用这些）---
 # 小红书：https://raw.githubusercontent.com/QingRex/LoonKissSurge/refs/heads/main/Surge/%E5%B0%8F%E7%BA%A2%E4%B9%A6%E5%8E%BB%E5%B9%BF%E5%91%8A.sgmodule
