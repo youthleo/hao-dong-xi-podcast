@@ -1,0 +1,118 @@
+# Nextin 分流规则 · 国内直连（统一版，2026-12-02）
+# 用途：国内软件流量不走梯子，国外服务走代理；一次粘贴，全局生效。
+# 导入：Nextin → 设置 → 自定义规则 → 批量编辑，全选复制本文件粘贴保存。
+# 注意：Nextin 自定义规则没有链接导入入口，所以“集中导入”就是一次粘贴全量；
+#      自定义规则插在 Clash 规则最顶部，比订阅自带规则优先，换订阅、更新订阅都不会丢。
+# 顺序就是优先级：从上往下命中第一条就停。所以代理组在最前，直连组在中间，
+#      GEOIP,CN,DIRECT 在最后兜底，其余没命中的走订阅默认（一般是代理）。
+# 维护：加新 App 只加一行，代理的加进代理组，直连的加进直连组（GEOIP 前面），改完重新粘贴一次。
+# 旧规则：之前单独加的网易云 5 条、instabox.tech、播客代理都已包含在新表里，粘贴前把 Nextin 里旧的自定义规则清掉，避免重复。
+# 说明：# 开头的行是分组说明，粘贴时 Nextin 会跳过；如果提示格式错误，删掉 # 行再粘。
+#
+# ===== 一、必须走代理（国外服务 + 已有的特殊代理）=====
+DOMAIN-SUFFIX,instagram.com,PROXY
+DOMAIN-SUFFIX,cdninstagram.com,PROXY
+DOMAIN-SUFFIX,facebook.com,PROXY
+DOMAIN-SUFFIX,fbcdn.net,PROXY
+DOMAIN-SUFFIX,twitter.com,PROXY
+DOMAIN-SUFFIX,x.com,PROXY
+DOMAIN-SUFFIX,twimg.com,PROXY
+DOMAIN-SUFFIX,telegram.org,PROXY
+DOMAIN-SUFFIX,t.me,PROXY
+DOMAIN-SUFFIX,google.com,PROXY
+DOMAIN-SUFFIX,googleapis.com,PROXY
+DOMAIN-SUFFIX,gstatic.com,PROXY
+DOMAIN-SUFFIX,youtube.com,PROXY
+DOMAIN-SUFFIX,googlevideo.com,PROXY
+DOMAIN-SUFFIX,gmail.com,PROXY
+DOMAIN-SUFFIX,openai.com,PROXY
+DOMAIN-SUFFIX,chatgpt.com,PROXY
+DOMAIN-SUFFIX,anthropic.com,PROXY
+DOMAIN-SUFFIX,claude.ai,PROXY
+DOMAIN-SUFFIX,github.com,PROXY
+DOMAIN-SUFFIX,githubusercontent.com,PROXY
+DOMAIN-SUFFIX,githubassets.com,PROXY
+DOMAIN-SUFFIX,spotify.com,PROXY
+DOMAIN-SUFFIX,scdn.co,PROXY
+DOMAIN-SUFFIX,wikipedia.org,PROXY
+DOMAIN-SUFFIX,reddit.com,PROXY
+DOMAIN-SUFFIX,netflix.com,PROXY
+DOMAIN,tv.apple.com,PROXY
+DOMAIN-SUFFIX,anchor.fm,PROXY
+DOMAIN,d3ctxlq1ktw2nl.cloudfront.net,PROXY
+DOMAIN,d3t3ozftmdmh3i.cloudfront.net,PROXY
+DOMAIN-SUFFIX,instabox.tech,PROXY
+#
+# ===== 二、国内直连（按类；.cn 结尾的域名由 DOMAIN-SUFFIX,cn 兜底）=====
+DOMAIN-SUFFIX,cn,DIRECT
+DOMAIN-SUFFIX,163.com,DIRECT
+DOMAIN-SUFFIX,126.net,DIRECT
+DOMAIN-SUFFIX,127.net,DIRECT
+DOMAIN-SUFFIX,netease.com,DIRECT
+DOMAIN-SUFFIX,qq.com,DIRECT
+DOMAIN-SUFFIX,tencent.com,DIRECT
+DOMAIN-SUFFIX,tenpay.com,DIRECT
+DOMAIN-SUFFIX,baidu.com,DIRECT
+DOMAIN-SUFFIX,weibo.com,DIRECT
+DOMAIN-SUFFIX,xiaohongshu.com,DIRECT
+DOMAIN-SUFFIX,zhihu.com,DIRECT
+DOMAIN-SUFFIX,bilibili.com,DIRECT
+DOMAIN-SUFFIX,biliapi.com,DIRECT
+DOMAIN-SUFFIX,acgvideo.com,DIRECT
+DOMAIN-SUFFIX,douyin.com,DIRECT
+DOMAIN-SUFFIX,douyincdn.com,DIRECT
+DOMAIN-SUFFIX,bytedance.com,DIRECT
+DOMAIN-SUFFIX,toutiao.com,DIRECT
+DOMAIN-SUFFIX,ixigua.com,DIRECT
+DOMAIN-SUFFIX,kuaishou.com,DIRECT
+DOMAIN-SUFFIX,ksapisrv.com,DIRECT
+DOMAIN-SUFFIX,gifshow.com,DIRECT
+DOMAIN-SUFFIX,youku.com,DIRECT
+DOMAIN-SUFFIX,iqiyi.com,DIRECT
+DOMAIN-SUFFIX,mgtv.com,DIRECT
+DOMAIN-SUFFIX,sohu.com,DIRECT
+DOMAIN-SUFFIX,taobao.com,DIRECT
+DOMAIN-SUFFIX,tmall.com,DIRECT
+DOMAIN-SUFFIX,alibaba.com,DIRECT
+DOMAIN-SUFFIX,alicdn.com,DIRECT
+DOMAIN-SUFFIX,alipay.com,DIRECT
+DOMAIN-SUFFIX,alipayobjects.com,DIRECT
+DOMAIN-SUFFIX,amap.com,DIRECT
+DOMAIN-SUFFIX,gaode.com,DIRECT
+DOMAIN-SUFFIX,ele.me,DIRECT
+DOMAIN-SUFFIX,jd.com,DIRECT
+DOMAIN-SUFFIX,jdcdn.com,DIRECT
+DOMAIN-SUFFIX,pinduoduo.com,DIRECT
+DOMAIN-SUFFIX,meituan.com,DIRECT
+DOMAIN-SUFFIX,meituan.net,DIRECT
+DOMAIN-SUFFIX,dianping.com,DIRECT
+DOMAIN-SUFFIX,didi.cn,DIRECT
+DOMAIN-SUFFIX,didiglobal.com,DIRECT
+DOMAIN-SUFFIX,12306.cn,DIRECT
+DOMAIN-SUFFIX,cmbchina.com,DIRECT
+DOMAIN-SUFFIX,icbc.com.cn,DIRECT
+DOMAIN-SUFFIX,189.cn,DIRECT
+DOMAIN-SUFFIX,10086.cn,DIRECT
+DOMAIN-SUFFIX,10010.com,DIRECT
+DOMAIN-SUFFIX,chinatelecom.com.cn,DIRECT
+DOMAIN-SUFFIX,dingtalk.com,DIRECT
+DOMAIN-SUFFIX,feishu.cn,DIRECT
+DOMAIN-SUFFIX,wps.cn,DIRECT
+DOMAIN-SUFFIX,tesla.cn,DIRECT
+DOMAIN-SUFFIX,xiaote.net,DIRECT
+DOMAIN-SUFFIX,douban.com,DIRECT
+DOMAIN-SUFFIX,ximalaya.com,DIRECT
+DOMAIN-SUFFIX,aliyun.com,DIRECT
+DOMAIN-SUFFIX,aliyuncs.com,DIRECT
+DOMAIN-SUFFIX,mi.com,DIRECT
+DOMAIN-SUFFIX,huawei.com,DIRECT
+DOMAIN,cdn.jsdelivr.net,DIRECT
+DOMAIN-SUFFIX,apple.com.cn,DIRECT
+#
+# ===== 三、内网 + 兜底（中国 IP 直连）=====
+IP-CIDR,10.0.0.0/8,no-resolve,DIRECT
+IP-CIDR,172.16.0.0/12,no-resolve,DIRECT
+IP-CIDR,192.168.0.0/16,no-resolve,DIRECT
+IP-CIDR,127.0.0.0/8,no-resolve,DIRECT
+GEOIP,CN,DIRECT
+GEOIP,private,DIRECT
