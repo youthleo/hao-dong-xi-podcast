@@ -1,0 +1,76 @@
+# Nextin 分流规则 · 广告与流量分离（2026-12-02 晚，v2）
+# 替代旧版：Nextin-分流规则-国内去广告直连.txt（26 条 DIRECT 那个，作废——
+#   它粘贴时把自定义规则全盖掉了，播客代理、InstaBox 代理那几条就是这么丢的）。
+# 结构（按顺序匹配，先命中先生效）：
+#   §1 广告/统计域名 → REJECT：广告请求不出手机，不占梯子流量；
+#   §2 需要翻墙 → PROXY：播客、Apple News、InstaBox；
+#   §3 国内 App 内容 → DIRECT：去广告合集里的 11 个国内 App + 支付宝，正常听歌刷视频走国内直连。
+# 关键：解密和脚本发生在分流之前——国内 App 走 DIRECT，重写模块里的脚本照样跑，
+#   微博时间线广告、开屏照样去；如果实测某 App 开了 DIRECT 后广告回来，说明这条路在你手机上不通，
+#   把那 App 的域名改回 PROXY 再测。
+# 导入：Nextin → 设置 → 自定义规则 → 批量编辑——先把旧规则全清掉，再全选复制本文件粘贴保存。
+# 注意：自定义规则没有链接导入入口，只能粘贴；规则插在 Clash 规则最顶部，比订阅自带规则优先，
+#   换订阅、更新订阅都不会丢。粘贴时 # 行会被跳过，报格式错就删掉 # 行再粘。
+#
+# §1 广告 / 统计 → REJECT（纯广告、纯统计的域名；某 App 打不开就删掉对应的行再试）
+DOMAIN-SUFFIX,ads.twitter.com,REJECT
+DOMAIN-SUFFIX,ads-api.twitter.com,REJECT
+DOMAIN,bootpreload.uve.weibo.com,REJECT
+DOMAIN,bootrealtime.uve.weibo.com,REJECT
+DOMAIN-SUFFIX,doubleclick.net,REJECT
+DOMAIN,googleads.g.doubleclick.net,REJECT
+DOMAIN,pagead2.googlesyndication.com,REJECT
+DOMAIN,adservice.google.com,REJECT
+DOMAIN-SUFFIX,umeng.com,REJECT
+DOMAIN-SUFFIX,umengcloud.com,REJECT
+DOMAIN-SUFFIX,talkingdata.com,REJECT
+DOMAIN-SUFFIX,bugly.qq.com,REJECT
+#
+# §2 需要翻墙 → PROXY
+# 播客（王局拍案 · 五岳散人）：Spotify 订阅源 anchor.fm + 两个 CloudFront 音频域名
+#   ——之前丢的就是这三条，这次补回来；播客 App 里能播，就说明这三条生效了。
+DOMAIN-SUFFIX,anchor.fm,PROXY
+DOMAIN,d3ctxlq1ktw2nl.cloudfront.net,PROXY
+DOMAIN,d3t3ozftmdmh3i.cloudfront.net,PROXY
+# Apple News（iRingo 解锁：域名走代理 + 重写模块里的脚本把地区改成 US）
+#   前提是手机上有 News App；土耳其区账号的 iPhone 上一般没有这个入口，有美区号才能测。
+DOMAIN-SUFFIX,apple.news,PROXY
+DOMAIN,news-client.apple.com,PROXY
+DOMAIN,news-client-search.apple.com,PROXY
+DOMAIN,news-edge.apple.com,PROXY
+DOMAIN,news-events.apple.com,PROXY
+DOMAIN,news-assets.apple.com,PROXY
+DOMAIN,newsletter-edge.apple.com,PROXY
+DOMAIN,apple.comscoreresearch.com,PROXY
+DOMAIN,gateway.icloud.com,PROXY
+# InstaBox（特小黑 TeslaMate / HedgieMate）：手机 VPN 里原来就有这条，搬进来统一管理
+DOMAIN-SUFFIX,instabox.tech,PROXY
+#
+# §3 国内 App 内容 → DIRECT（去广告合集里的 11 个 App，正常内容走国内直连）
+DOMAIN-SUFFIX,xiaohongshu.com,DIRECT
+DOMAIN-SUFFIX,xiaohongshu.cn,DIRECT
+DOMAIN-SUFFIX,weibo.com,DIRECT
+DOMAIN-SUFFIX,weibo.cn,DIRECT
+DOMAIN-SUFFIX,goofish.com,DIRECT
+DOMAIN-SUFFIX,pinduoduo.com,DIRECT
+DOMAIN-SUFFIX,amap.com,DIRECT
+DOMAIN-SUFFIX,gaode.com,DIRECT
+DOMAIN-SUFFIX,163.com,DIRECT
+DOMAIN-SUFFIX,126.net,DIRECT
+DOMAIN-SUFFIX,127.net,DIRECT
+DOMAIN-SUFFIX,netease.com,DIRECT
+DOMAIN-SUFFIX,zhihu.com,DIRECT
+DOMAIN-SUFFIX,bilibili.com,DIRECT
+DOMAIN-SUFFIX,biliapi.net,DIRECT
+DOMAIN-SUFFIX,acgvideo.com,DIRECT
+DOMAIN-SUFFIX,hdslb.com,DIRECT
+DOMAIN-SUFFIX,kuaishou.com,DIRECT
+DOMAIN-SUFFIX,ksapisrv.com,DIRECT
+DOMAIN-SUFFIX,gifshow.com,DIRECT
+DOMAIN-SUFFIX,taobao.com,DIRECT
+DOMAIN-SUFFIX,tmall.com,DIRECT
+DOMAIN-SUFFIX,alicdn.com,DIRECT
+DOMAIN-SUFFIX,alibaba.com,DIRECT
+DOMAIN-SUFFIX,jd.com,DIRECT
+DOMAIN-SUFFIX,jdcdn.com,DIRECT
+DOMAIN-SUFFIX,alipay.com,DIRECT
