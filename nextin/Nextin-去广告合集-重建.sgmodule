@@ -10,7 +10,7 @@
 #   所以旧版“都不行”很可能就是脚本根本没加载。这一版把 kelee.one 的脚本全撤了。
 # 这一版只留能验证的脚本（全部走 jsDelivr，逐个下载验过、语法验过）：
 #   - 微博：yichahucha wb_ad.js（时间线/评论/搜索）+ wb_launch.js（开屏）
-#   - Instagram：自写 v2（feed_items 字段）
+#   - Instagram：自写 v3（feed_items 字段；injected 对象本身即广告位）
 #   - 其他 App（小红书/知乎/高德/网易云/淘宝/京东/B站/快手）：这次没有可验证的脚本，
 #     只留拦截独立广告请求的 reject-200 规则，开屏和部分独立广告能挡，信息流内嵌推广拦不住，
 #     先不吹能去干净，等找到可验证的脚本再往上加。
@@ -183,7 +183,7 @@ hostname = %APPEND% ci.xiaohongshu.com, edith.xiaohongshu.com, rec.xiaohongshu.c
 移除首页时间线广告（备用扩展） = type=http-response, pattern=^https:\/\/(?:m?api)\.weibo\.(?:cn|com)\/2\/(groups\/timeline|statuses\/(friends\/timeline|friends_timeline|unread|video_timeline|video_mixtimeline)|stories\/(video_stream|home_list)|profile\/statuses|fangle\/timeline|service\/picfeed|photo\/recommend_list), script-path=https://cdn.jsdelivr.net/gh/yichahucha/surge@master/wb_ad.js, requires-body=true
 移除推荐页广告 = type=http-response, pattern=^https:\/\/(?:m?api)\.weibo\.(?:cn|com)\/2\/topstory\/recommend, script-path=https://cdn.jsdelivr.net/gh/yichahucha/surge@master/wb_ad.js, requires-body=true
 
-移除时间流赞助帖（实验 v2） = type=http-response, pattern=^https:\/\/i\.instagram\.com\/api\/v1\/feed\/timeline\/, script-path=https://cdn.jsdelivr.net/gh/youthleo/hao-dong-xi-podcast@48927107d9471fa8dc585793fe8b022bdd051123/nextin/instagram_remove_ads.js, requires-body=true
+移除时间流赞助帖（实验 v3） = type=http-response, pattern=^https:\/\/i\.instagram\.com\/api\/v1\/feed\/timeline\/, script-path=https://cdn.jsdelivr.net/gh/youthleo/hao-dong-xi-podcast@09e0bef37b0a679de96c5c7701290e60cd8bdbe0/nextin/instagram_remove_ads.js, requires-body=true
 
 # --- 上游单模块地址（某组失效时逐个更新，就用这些）---
 # 小红书：https://raw.githubusercontent.com/QingRex/LoonKissSurge/refs/heads/main/Surge/%E5%B0%8F%E7%BA%A2%E4%B9%A6%E5%8E%BB%E5%B9%BF%E5%91%8A.sgmodule
