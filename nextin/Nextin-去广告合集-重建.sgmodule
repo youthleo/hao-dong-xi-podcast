@@ -24,6 +24,11 @@
 #   WeatherKit（iRingo）一直在，4 条 header 规则没动。
 #   和分流文件的关系：解密和脚本发生在分流之前，所以国内 App 走 DIRECT 照样去广告，
 #   广告域名在分流文件里直接 REJECT，内容域名 DIRECT，国外服务 PROXY——实测以微博开屏为准。
+# v2.2（2026-12-02 晚）：加 [Rule] 拦 QUIC——微博/Instagram 的 API 流量会走 UDP 443（QUIC），
+#   加密传输绕过 MITM，所以规则全在、版本也对，广告照样还在；拦掉 UDP 443 后 App 回落到 TCP，
+#   解密和脚本才能接上。这是社区里验证过的办法（Loon 用户同样问题，drop 掉 udp443 后解决）。
+#   只拦 .com / .cn 后缀的 UDP 443，不是全网 UDP，通话、游戏等其他 UDP 不受影响；
+#   若某 App 因此异常，删掉这两条再测。
 # 导入：删掉旧的全部合集分组，用下面给的链接重新导入本文件，断开重连一次，各 App 强制退出清缓存再开。
 #
 [MITM]
@@ -204,3 +209,8 @@ hostname = %APPEND% ci.xiaohongshu.com, edith.xiaohongshu.com, rec.xiaohongshu.c
 # --- Apple News 解锁（iRingo 归档脚本：地区改 US、运营商改 Google Fi、商店改美区）---
 Apple News 地区改 US = type=http-request, pattern=^https?:\/\/news-(edge|events)\.apple\.com\/(v1\/configs|analyticseventsv2\/async).*, script-path=https://cdn.jsdelivr.net/gh/NSRingo/News@4b222f8691decf799d01107ce69935f776b6acaf/archive/js/Apple_News.js, requires-body=true
 Apple News 搜索改美区 = type=http-request, pattern=^https?:\/\/news-(client-search)\.apple\.com\/(v1\/search\?).*, script-path=https://cdn.jsdelivr.net/gh/NSRingo/News@4b222f8691decf799d01107ce69935f776b6acaf/archive/js/Apple_News.js, requires-body=false
+
+[Rule]
+# 拦 QUIC（UDP 443）：只针对 .com / .cn 后缀，逼 App 回落到 TCP 走解密
+AND,((DOMAIN-SUFFIX,com),(NETWORK,UDP),(DST-PORT,443)),REJECT
+AND,((DOMAIN-SUFFIX,cn),(NETWORK,UDP),(DST-PORT,443)),REJECT
