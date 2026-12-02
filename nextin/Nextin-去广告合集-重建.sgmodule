@@ -4,6 +4,16 @@
 #!homepage=https://nextin.wiki/docs/features/https-rewrite/
 #!category=去广告
 #!date=2026-12-02
+# v2.3（2026-12-02 晚，Chen 定“YouTube 和 Apple 解锁都加”）：
+#   - YouTube（Maasea YouTube.Enhance）：去信息流/视频/搜索/Shorts 广告、画中画、后台播放；
+#     两个脚本已下载验过（request 44KB、response 133KB，语法 OK），固定 commit 65075cd，参数写死
+#     （不翻 Shorts、不开调试、字幕翻译关）；MITM 加 youtubei.googleapis.com + *.googlevideo.com。
+#   - Siri 建议解锁 US（iRingo 归档）：Spotlight/查询里的 Siri 建议地区改美国，纯 header 改写，无脚本。
+#   - Apple TV 解锁（iRingo 归档）：TV App 全部标签页、体育和儿童页改美区、语言优先简体中文；
+#     脚本 Apple_TV.js 已下载验过（19886B，语法 OK，自包含无需 BoxJs），固定 commit 084eff98。
+#   - 没加的：iCloud 专用代理（要 BoxJs + macOS 网关，手机上加不了）；Apple 地图（仓库搬家了，验不了）。
+#   - 注意：新增的都是重写/脚本功能，Nextin 上引擎目前没接上，加了也不会立刻生效；
+#     真正起作用要等 Shadowrocket 迁移后（原生 block-quic，YouTube 流量才能被解密处理）。
 #
 # 推倒重来（2026-12-02）：旧版全量合集里的脚本几乎全指 kelee.one，
 #   kelee.one 在我这边测到 403，脚本下不下来、内容也验证不了，重启、重连都救不了，
@@ -24,15 +34,10 @@
 #   WeatherKit（iRingo）一直在，4 条 header 规则没动。
 #   和分流文件的关系：解密和脚本发生在分流之前，所以国内 App 走 DIRECT 照样去广告，
 #   广告域名在分流文件里直接 REJECT，内容域名 DIRECT，国外服务 PROXY——实测以微博开屏为准。
-# v2.2（2026-12-02 晚）：加 [Rule] 拦 QUIC——微博/Instagram 的 API 流量会走 UDP 443（QUIC），
-#   加密传输绕过 MITM，所以规则全在、版本也对，广告照样还在；拦掉 UDP 443 后 App 回落到 TCP，
-#   解密和脚本才能接上。这是社区里验证过的办法（Loon 用户同样问题，drop 掉 udp443 后解决）。
-#   只拦 .com / .cn 后缀的 UDP 443，不是全网 UDP，通话、游戏等其他 UDP 不受影响；
-#   若某 App 因此异常，删掉这两条再测。
 # 导入：删掉旧的全部合集分组，用下面给的链接重新导入本文件，断开重连一次，各 App 强制退出清缓存再开。
 #
 [MITM]
-hostname = %APPEND% ci.xiaohongshu.com, edith.xiaohongshu.com, rec.xiaohongshu.com, so.xiaohongshu.com, www.xiaohongshu.com, *.weibo.cn, *.weibo.com, weibo.com, *.uve.weibo.com, acs.m.goofish.com, g-acs.m.goofish.com, api.pinduoduo.com, weatherkit.apple.com, i.instagram.com, graph.instagram.com, *.amap.com, interface*.music.163.com, *.zhihu.com, grpc.biliapi.net, app.bilibili.com, api.bilibili.com, api.live.bilibili.com, az*-api.ksapisrv.com, az4-api-idc.ksapisrv.com, az*-api-idc.ksapisrv.com, apissl.gifshow.com, apissl.ksapisrv.com, az*-api-js.gifshow.com, az*-live.ksapisrv.com, acs.m.taobao.com, heic.alicdn.com, gw.alicdn.com, guide-acs.m.taobao.com, poplayer.template.alibaba.com, api.m.jd.com, ads-api.twitter.com, ads.twitter.com, news-client.apple.com, news-client-search.apple.com, news-edge.apple.com, news-events.apple.com, newsletter-edge.apple.com
+hostname = %APPEND% ci.xiaohongshu.com, edith.xiaohongshu.com, rec.xiaohongshu.com, so.xiaohongshu.com, www.xiaohongshu.com, *.weibo.cn, *.weibo.com, weibo.com, *.uve.weibo.com, acs.m.goofish.com, g-acs.m.goofish.com, api.pinduoduo.com, weatherkit.apple.com, i.instagram.com, graph.instagram.com, *.amap.com, interface*.music.163.com, *.zhihu.com, grpc.biliapi.net, app.bilibili.com, api.bilibili.com, api.live.bilibili.com, az*-api.ksapisrv.com, az4-api-idc.ksapisrv.com, az*-api-idc.ksapisrv.com, apissl.gifshow.com, apissl.ksapisrv.com, az*-api-js.gifshow.com, az*-live.ksapisrv.com, acs.m.taobao.com, heic.alicdn.com, gw.alicdn.com, guide-acs.m.taobao.com, poplayer.template.alibaba.com, api.m.jd.com, ads-api.twitter.com, ads.twitter.com, news-client.apple.com, news-client-search.apple.com, news-edge.apple.com, news-events.apple.com, newsletter-edge.apple.com, *.googlevideo.com, youtubei.googleapis.com, api*.smoot.apple.com, api*.smoot.apple.cn, uts-api.itunes.apple.com
 
 [URL Rewrite]
 ^https?:\/\/weatherkit\.apple\.com\/api\/v1\/availability\/ https://weatherkit.pages.dev/api/v1/availability/ header
@@ -163,6 +168,14 @@ hostname = %APPEND% ci.xiaohongshu.com, edith.xiaohongshu.com, rec.xiaohongshu.c
 ^https:\/\/sdkapp\.uve\.weibo\.com\/interface\/sdk\/sdkad\.php url reject-200
 ^https:\/\/wbapp\.uve\.weibo\.com\/(?:preload\/get_ad|wbapplua\/wbpullad\.lua) url reject-200
 
+# --- Siri 建议解锁 US（iRingo 归档：Spotlight/查询里的 Siri 建议地区改美国；纯 header 改写，无脚本）---
+(^https?:\/\/api.*\.smoot\.apple\.)(com|cn)(\/bag.*)(cc=[A-Z]{2})(.*) $1com$3cc=US$5 header
+(^https?:\/\/api.*\.smoot\.apple\.)(com|cn)(\/search.*)(cc=[A-Z]{2})(.*) $1com$3cc=US$5 header
+(^https?:\/\/api.*\.smoot\.apple\.)(com|cn)(\/card.*)(card_locale=[a-zA-z\-]{2,7}_[A-Z]{2})(.*)(cc=[A-Z]{2})(.*)(include=[^kg][^tv][^movies])(.*) $1com$3$4$5cc=US$7$8$9 header
+(^https?:\/\/api.*\.smoot\.apple\.)(com|cn)(\/card.*)(card_locale=[a-zA-z\-]{2,7}_[A-Z]{2})(.*)(cc=[A-Z]{2})(.*)(include=(?:kgcn|kg))(.*) $1com$3$4$5cc=US$7$8$9 header
+(^https?:\/\/api.*\.smoot\.apple\.)(com|cn)(\/search.*)(cardDomain=kg)(.*)(card_locale=[a-zA-z\-]{2,7}_[A-Z]{2})(.*)(cc=[A-Z]{2})(.*) $1com$3$4$5$6$7cc=US$9 header
+(^https?:\/\/api.*\.smoot\.apple\.)(com|cn)(\/card.*)(card_locale=[a-zA-z\-]{2,7}_[A-Z]{2})(.*)(cc=[A-Z]{2})(.*)(include=(?:tv|movies))(.*)(q=(?:tv|movies)%3A)(.*)(%2F)([a-z]{2}-[A-Z]{2})(.*) $1com$3$4$5cc=US$7$8$9$10$11$12$13$14 header
+
 [Script]
 移除首页推广 = type=http-response, pattern=^https:\/\/(?:m?api)\.weibo\.(?:cn|com)\/2\/(?:checkin\/show|client\/publisher_list|push\/active), script-path=https://cdn.jsdelivr.net/gh/yichahucha/surge@master/wb_ad.js, requires-body=true
 移除首页顶部标签 = type=http-response, pattern=^https:\/\/(?:m?api)\.weibo\.(?:cn|com)\/2\/groups\/allgroups\/v2\?, script-path=https://cdn.jsdelivr.net/gh/yichahucha/surge@master/wb_ad.js, requires-body=true
@@ -210,7 +223,17 @@ hostname = %APPEND% ci.xiaohongshu.com, edith.xiaohongshu.com, rec.xiaohongshu.c
 Apple News 地区改 US = type=http-request, pattern=^https?:\/\/news-(edge|events)\.apple\.com\/(v1\/configs|analyticseventsv2\/async).*, script-path=https://cdn.jsdelivr.net/gh/NSRingo/News@4b222f8691decf799d01107ce69935f776b6acaf/archive/js/Apple_News.js, requires-body=true
 Apple News 搜索改美区 = type=http-request, pattern=^https?:\/\/news-(client-search)\.apple\.com\/(v1\/search\?).*, script-path=https://cdn.jsdelivr.net/gh/NSRingo/News@4b222f8691decf799d01107ce69935f776b6acaf/archive/js/Apple_News.js, requires-body=false
 
-[Rule]
-# 拦 QUIC（UDP 443）：只针对 .com / .cn 后缀，逼 App 回落到 TCP 走解密
-AND,((DOMAIN-SUFFIX,com),(NETWORK,UDP),(DST-PORT,443)),REJECT
-AND,((DOMAIN-SUFFIX,cn),(NETWORK,UDP),(DST-PORT,443)),REJECT
+# --- YouTube 去广告 + Premium 功能（Maasea YouTube.Enhance；脚本已下载验过，固定 commit 65075cd；参数写死）---
+YouTube 去广告 = type=http-response, pattern=^https:\/\/youtubei\.googleapis\.com\/(youtubei\/v1\/(browse|next|player|search|reel\/reel_watch_sequence|guide|account\/get_setting|get_watch|log_event|config))(\?(.*))?$, requires-body=1, max-size=-1, binary-body-mode=1, script-path=https://cdn.jsdelivr.net/gh/Maasea/sgmodule@65075cdb388fc5e3094afd7e7314c67b243f3525/Script/Youtube/youtube.response.js, argument="{\"captionLang\":\"off\",\"blockUpload\":true,\"blockImmersive\":true,\"blockShorts\":false,\"debug\":false}"
+YouTube 请求处理 = type=http-request, pattern=^https?:\/\/[\w-]+\.googlevideo\.com\/initplayback.+&ack.*, requires-body=1, max-size=-1, binary-body-mode=1, script-path=https://cdn.jsdelivr.net/gh/Maasea/sgmodule@65075cdb388fc5e3094afd7e7314c67b243f3525/Script/Youtube/youtube.request.js, argument="{\"captionLang\":\"off\"}"
+YouTube 日志处理 = type=http-request, pattern=^https:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/log_event, requires-body=1, max-size=-1, binary-body-mode=1, script-path=https://cdn.jsdelivr.net/gh/Maasea/sgmodule@65075cdb388fc5e3094afd7e7314c67b243f3525/Script/Youtube/youtube.request.js
+# --- Apple TV 解锁（iRingo 归档脚本 Apple_TV.js，已下载验过，固定 commit 084eff98；TV App 全标签页 + 体育/儿童页改美区）---
+Apple TV 配置显示 = type=http-response, pattern=^https?:\/\/uts-api\.itunes\.apple\.com\/uts\/(v1|v2|v3)\/configurations\?.*, requires-body=1, script-path=https://cdn.jsdelivr.net/gh/NSRingo/TV@084eff98931d7b85392f47e779645ecc10bed7f2/archive/js/Apple_TV.js
+Apple TV 首页 = type=http-request, pattern=^https?:\/\/uts-api\.itunes\.apple\.com\/uts\/(v1|v2|v3)\/canvases\/Roots\/(watchNow|tahoma_watchnow|movies|tv|sports|kids)\?.*, script-path=https://cdn.jsdelivr.net/gh/NSRingo/TV@084eff98931d7b85392f47e779645ecc10bed7f2/archive/js/Apple_TV.js
+Apple TV 影片页 = type=http-request, pattern=^https?:\/\/uts-api\.itunes\.apple\.com\/uts\/(v1|v2|v3)\/(movies|shows|sports|sporting-events).*, script-path=https://cdn.jsdelivr.net/gh/NSRingo/TV@084eff98931d7b85392f47e779645ecc10bed7f2/archive/js/Apple_TV.js
+Apple TV 接着看 = type=http-request, pattern=^https?:\/\/uts-api\.itunes\.apple\.com(\/uts\/)(v1|v2|v3)\/shelves\/uts.col.UpNext.*, script-path=https://cdn.jsdelivr.net/gh/NSRingo/TV@084eff98931d7b85392f47e779645ecc10bed7f2/archive/js/Apple_TV.js
+Apple TV 频道 = type=http-request, pattern=^https?:\/\/uts-api\.itunes\.apple\.com(\/uts\/)(v1|v2|v3)\/brands\?.*, script-path=https://cdn.jsdelivr.net/gh/NSRingo/TV@084eff98931d7b85392f47e779645ecc10bed7f2/archive/js/Apple_TV.js
+Apple TV 直播 = type=http-request, pattern=^https?:\/\/uts-api\.itunes\.apple\.com(\/uts\/)(v1|v2|v3)\/playables.*, script-path=https://cdn.jsdelivr.net/gh/NSRingo/TV@084eff98931d7b85392f47e779645ecc10bed7f2/archive/js/Apple_TV.js
+Apple TV 收藏球队 = type=http-request, pattern=^https?:\/\/uts-api\.itunes\.apple\.com(\/uts\/)(v1|v2|v3)\/favorites\?.*, script-path=https://cdn.jsdelivr.net/gh/NSRingo/TV@084eff98931d7b85392f47e779645ecc10bed7f2/archive/js/Apple_TV.js
+Apple TV 收藏清单 = type=http-request, pattern=^https?:\/\/uts-api\.itunes\.apple\.com(\/uts\/)(v1|v2|v3)\/watchlist.*, script-path=https://cdn.jsdelivr.net/gh/NSRingo/TV@084eff98931d7b85392f47e779645ecc10bed7f2/archive/js/Apple_TV.js
+Apple TV 收藏操作 = type=http-request, pattern=^https?:\/\/uts-api\.itunes\.apple\.com\/uts\/(v1|v2|v3)\/favorites\/(add|remove).*, requires-body=1, script-path=https://cdn.jsdelivr.net/gh/NSRingo/TV@084eff98931d7b85392f47e779645ecc10bed7f2/archive/js/Apple_TV.js
