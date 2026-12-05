@@ -23,6 +23,8 @@ DOMAIN,newsletter-edge.apple.com,PROXY
 DOMAIN,apple.comscoreresearch.com,PROXY
 DOMAIN,gateway.icloud.com,PROXY
 DOMAIN-SUFFIX,instabox.tech,PROXY
+DOMAIN-SUFFIX,tv.apple.com,DIRECT
+DOMAIN-SUFFIX,itunes.apple.com,DIRECT
 DOMAIN-SUFFIX,xiaohongshu.com,DIRECT
 DOMAIN-SUFFIX,xiaohongshu.cn,DIRECT
 DOMAIN-SUFFIX,weibo.com,DIRECT
