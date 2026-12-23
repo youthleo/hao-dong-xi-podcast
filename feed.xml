@@ -2,13 +2,14 @@
 <rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:content="http://purl.org/rss/1.0/modules/content/">
   <channel>
     <title>好东西</title>
+    <itunes:title>好东西</itunes:title>
     <link>https://youthleo.github.io/hao-dong-xi-podcast/</link>
     <language>zh-CN</language>
     <description>刷到的好东西，转成中文音频，慢慢听；每周小宇宙热门单集前五名，原地址直接播。</description>
-    <itunes:author>Chen</itunes:author>
+    <itunes:author>好东西</itunes:author>
     <itunes:summary>刷到的好东西，转成中文音频，慢慢听；每周小宇宙热门单集前五名，原地址直接播。</itunes:summary>
     <itunes:owner>
-      <itunes:name>Chen</itunes:name>
+      <itunes:name>好东西</itunes:name>
       <itunes:email>youthleo2014@gmail.com</itunes:email>
     </itunes:owner>
     <itunes:image href="https://cdn.jsdelivr.net/gh/youthleo/hao-dong-xi-podcast@main/cover.jpg"/>
